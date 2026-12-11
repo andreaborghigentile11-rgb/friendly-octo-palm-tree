@@ -1,0 +1,2488 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0F172A" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="RL" />
+  <meta name="description" content="RL — Vetrina ufficiale per articoli 100% originali: usato selezionato e nuovo con cartellino." />
+  <title>RL — Usato selezionato &amp; Nuovo con cartellino | Solo Articoli Originali</title>
+
+  <!-- Icona Apple Touch & Favicon SVG dinamica RL -->
+  <link id="dynamicFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%230F172A'/%3E%3Ctext x='64' y='78' text-anchor='middle' fill='%23FFFFFF' font-family='Inter,Arial,sans-serif' font-weight='800' font-size='54' letter-spacing='-2'%3ERL%3C/text%3E%3Ccircle cx='98' cy='96' r='10' fill='%23059669'/%3E%3C/svg%3E" />
+  <link id="dynamicAppleIcon" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%230F172A'/%3E%3Ctext x='90' y='110' text-anchor='middle' fill='%23FFFFFF' font-family='Inter,Arial,sans-serif' font-weight='800' font-size='76' letter-spacing='-3'%3ERL%3C/text%3E%3Ccircle cx='138' cy='135' r='14' fill='%23059669'/%3E%3C/svg%3E" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-alabaster: #F8FAFC;
+      --surface-white: #FFFFFF;
+      --ink-dark: #0F172A;
+      --slate-accent: #1E293B;
+      --indigo-accent: #2563EB;
+      --emerald-new: #059669;
+      --amber-used: #D97706;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-alabaster);
+      color: var(--ink-dark);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Micro-interazioni e animazioni fluide */
+    @keyframes modalSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes toastPop {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-modal {
+      animation: modalSlideUp 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .animate-toast {
+      animation: toastPop 0.2s ease-out forwards;
+    }
+
+    /* Scrollbar discreta */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1F5F9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+
+    /* Safe area per dispositivi mobile con barra inferiore */
+    .pb-mobile-nav {
+      padding-bottom: calc(5.25rem + env(safe-area-inset-bottom));
+    }
+    @media (min-width: 768px) {
+      .pb-mobile-nav {
+        padding-bottom: 2.5rem;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-blue-100 selection:text-slate-900 pb-mobile-nav">
+
+  <!-- Barra Top Ufficiale Anti-Contraffazione -->
+  <div class="bg-[#0F172A] text-slate-200 text-xs py-2 px-4 border-b border-slate-800">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-[10px]">✓</span>
+        <span>
+          <strong class="text-white font-semibold">RL Standard Ufficiale:</strong> Solo articoli 100% originali (Nuovo con cartellino o Usato verificato).
+          <span class="hidden sm:inline text-slate-400">Zero repliche, contraffazioni o merce non autentica.</span>
+        </span>
+      </div>
+      <div class="flex items-center gap-3 text-[11px] text-slate-400">
+        <span id="pwaStatusBadge" class="inline-flex items-center gap-1.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+          <span>Modalità App PWA pronta</span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header Fisso Desktop & Mobile -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/90">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-18 flex items-center justify-between gap-3">
+      <!-- Brand Logo Vettoriale SVG RL -->
+      <a href="#top" id="brandHomeLink" class="flex items-center gap-3 group focus:outline-none">
+        <svg class="w-10 h-10 sm:w-11 sm:h-11 shrink-0 transition-transform duration-200 group-hover:scale-[1.03]" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo RL">
+          <rect width="64" height="64" rx="16" fill="#0F172A"/>
+          <rect x="1" y="1" width="62" height="62" rx="15" stroke="#334155" stroke-width="1.5"/>
+          <text x="30" y="40" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="25" letter-spacing="-1.2">RL</text>
+          <circle cx="49" cy="46" r="5.5" fill="#059669" stroke="#0F172A" stroke-width="2"/>
+        </svg>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-xl sm:text-2xl font-extrabold tracking-tight text-[#0F172A] leading-none">RL</span>
+            <span class="hidden xs:inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-slate-100 text-slate-700 border border-slate-200">
+              Ufficiale
+            </span>
+          </div>
+          <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5 leading-tight">
+            Usato selezionato &amp; Nuovo con cartellino
+          </p>
+        </div>
+      </a>
+
+      <!-- Navigazione Desktop -->
+      <nav class="hidden md:flex items-center gap-1.5" aria-label="Navigazione principale">
+        <button type="button" data-nav="explore" class="nav-desktop-btn px-3.5 py-2 rounded-xl text-sm font-semibold bg-slate-900 text-white transition cursor-pointer">
+          Esplora catalogo
+        </button>
+        <button type="button" data-nav="favorites" class="nav-desktop-btn px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition inline-flex items-center gap-1.5 cursor-pointer">
+          <span>Preferiti</span>
+          <span id="navFavBadgeDesktop" class="px-1.5 py-0.2 rounded-full text-[11px] font-bold bg-slate-200 text-slate-800">0</span>
+        </button>
+        <button type="button" data-nav="requests" class="nav-desktop-btn px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition inline-flex items-center gap-1.5 cursor-pointer">
+          <span>Richieste &amp; Gestione</span>
+          <span id="navReqBadgeDesktop" class="px-1.5 py-0.2 rounded-full text-[11px] font-bold bg-blue-100 text-blue-800">0</span>
+        </button>
+        <a href="#regole-faq" class="px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">
+          Regole &amp; FAQ
+        </a>
+      </nav>
+
+      <!-- Azioni Rapide Header -->
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          id="btnOpenInstallModal"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-blue-50 hover:bg-blue-100 text-[#2563EB] border border-blue-200/80 transition cursor-pointer"
+          title="Installa RL come App su iOS, Android o PC"
+        >
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" />
+          </svg>
+          <span>Installa App</span>
+        </button>
+
+        <button
+          type="button"
+          id="btnHeaderPublish"
+          class="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#0F172A] hover:bg-[#1E293B] text-white shadow-xs transition cursor-pointer"
+        >
+          <span class="text-base leading-none">+</span>
+          <span>Pubblica</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast Container (Feedback non invasivo) -->
+  <div id="toastContainer" class="fixed bottom-20 md:bottom-6 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- ===================================================================== -->
+  <!-- CONTENUTO PRINCIPALE                                                  -->
+  <!-- ===================================================================== -->
+  <main id="top" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6 space-y-8">
+
+    <!-- 1. HERO & PANORAMICA UFFICIALE -->
+    <section class="bg-white rounded-3xl border border-slate-200/90 shadow-xs overflow-hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-12">
+        <!-- Colonna Principale Hero -->
+        <div class="lg:col-span-8 p-6 sm:p-8 lg:p-10 flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-[#059669] border border-emerald-200">
+                <span>✓</span>
+                <span>Autenticità Dichiarata Obbligatoria</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200">
+                <span>Spedizione tracciata o Ritiro diretto</span>
+              </span>
+            </div>
+
+            <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-[#0F172A] leading-[1.15]">
+              Vetrina selezionata per capi e oggetti <span class="text-[#2563EB]">100% originali</span>.
+            </h1>
+
+            <p class="text-sm sm:text-base text-slate-600 max-w-2xl leading-relaxed">
+              Su <strong>RL</strong> trovi esclusivamente articoli <strong>Nuovi con cartellino</strong> e <strong>Usato selezionato</strong> con scheda dettagliata su misure, stato reale, eventuali segni d'uso e modalità di consegna. Nessun intermediario invasivo, massima chiarezza su ogni singolo pezzo.
+            </p>
+          </div>
+
+          <!-- Pillole Garanzia -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+            <div class="rounded-2xl bg-[#F8FAFC] border border-slate-200/80 p-3.5">
+              <p class="text-xs font-bold text-[#0F172A] flex items-center gap-1.5">
+                <span class="text-[#059669]">●</span> Zero contraffazioni
+              </p>
+              <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+                Ogni inserzione richiede dichiarazione esplicita di autenticità e verifica etichette.
+              </p>
+            </div>
+            <div class="rounded-2xl bg-[#F8FAFC] border border-slate-200/80 p-3.5">
+              <p class="text-xs font-bold text-[#0F172A] flex items-center gap-1.5">
+                <span class="text-[#D97706]">●</span> Trasparenza totale
+              </p>
+              <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+                Misure esatte in cm, voto condizione da 1 a 10 e segnalazione onesta di ogni difetto.
+              </p>
+            </div>
+            <div class="rounded-2xl bg-[#F8FAFC] border border-slate-200/80 p-3.5">
+              <p class="text-xs font-bold text-[#0F172A] flex items-center gap-1.5">
+                <span class="text-[#2563EB]">●</span> Contatto e proposte
+              </p>
+              <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+                Acquista al prezzo indicato, invia un'offerta o richiedi foto aggiuntive in un clic.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Colonna Destra: Contatori Live & Accesso App -->
+        <div class="lg:col-span-4 bg-[#0F172A] text-white p-6 sm:p-8 flex flex-col justify-between gap-6">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Panoramica Vetrina</span>
+              <span class="text-[11px] px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 font-semibold">Live</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div class="rounded-2xl bg-slate-800/80 border border-slate-700/80 p-3.5">
+                <p class="text-2xl sm:text-3xl font-extrabold text-white" id="statActiveCount">0</p>
+                <p class="text-xs text-slate-400 mt-0.5">Articoli attivi</p>
+              </div>
+              <div class="rounded-2xl bg-slate-800/80 border border-slate-700/80 p-3.5">
+                <p class="text-2xl sm:text-3xl font-extrabold text-emerald-400" id="statNewTagCount">0</p>
+                <p class="text-xs text-slate-400 mt-0.5">Nuovi con cartellino</p>
+              </div>
+              <div class="rounded-2xl bg-slate-800/80 border border-slate-700/80 p-3.5">
+                <p class="text-2xl sm:text-3xl font-extrabold text-amber-400" id="statUsedCount">0</p>
+                <p class="text-xs text-slate-400 mt-0.5">Usato selezionato</p>
+              </div>
+              <div class="rounded-2xl bg-slate-800/80 border border-slate-700/80 p-3.5">
+                <p class="text-2xl sm:text-3xl font-extrabold text-blue-400" id="statRequestsCount">0</p>
+                <p class="text-xs text-slate-400 mt-0.5">Richieste inviate</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-slate-800/60 border border-slate-700 p-4 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <p class="text-xs font-bold text-white">Usa RL come App sul telefono</p>
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-blue-500/20 text-blue-300">PWA</span>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Aggiungi RL alla schermata Home su iPhone, Android o PC per aprirla a schermo intero come un'app nativa.
+            </p>
+            <button
+              type="button"
+              id="btnHeroInstall"
+              class="w-full py-2.5 px-4 rounded-xl bg-[#2563EB] hover:bg-blue-600 text-white text-xs font-bold transition cursor-pointer"
+            >
+              Installa App (PWA) ora
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. CATALOGO E FILTRI AVANZATI -->
+    <section id="catalogoSection" class="space-y-5">
+      <!-- Box Ricerca & Filtri Combinabili -->
+      <div class="bg-white rounded-3xl border border-slate-200/90 p-5 sm:p-6 shadow-xs space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <!-- Ricerca Istantanea -->
+          <div class="relative flex-1">
+            <label for="searchInput" class="sr-only">Cerca per titolo, brand, tag o codice</label>
+            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8" />
+              <path stroke-linecap="round" d="M21 21l-4.35-4.35" />
+            </svg>
+            <input
+              type="search"
+              id="searchInput"
+              placeholder="Cerca per titolo, brand, codice (#RL-101), taglia o parole chiave..."
+              class="w-full rounded-2xl border border-slate-300 bg-[#F8FAFC] focus:bg-white pl-10 pr-10 py-2.5 text-sm text-[#0F172A] placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#2563EB] focus:border-[#2563EB] transition"
+            />
+            <button
+              type="button"
+              id="btnClearSearch"
+              class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400 hover:text-slate-700 px-1.5 py-0.5 rounded-md cursor-pointer"
+              title="Cancella ricerca"
+            >
+              ✕
+            </button>
+          </div>
+
+          <!-- Pulsanti Rapidi Condizione -->
+          <div id="conditionFilterGroup" class="flex flex-wrap items-center gap-2" role="group" aria-label="Filtra per condizione">
+            <button type="button" data-condition="Tutti" class="cond-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#0F172A] text-white transition cursor-pointer">
+              Tutti
+            </button>
+            <button type="button" data-condition="Nuovo con cartellino" class="cond-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-50 text-[#059669] border border-emerald-200 hover:bg-emerald-100 transition cursor-pointer">
+              🏷️ Nuovo con cartellino
+            </button>
+            <button type="button" data-condition="Usato selezionato" class="cond-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-50 text-[#D97706] border border-amber-200 hover:bg-amber-100 transition cursor-pointer">
+              ✦ Usato selezionato
+            </button>
+          </div>
+        </div>
+
+        <!-- Riga Secondaria: Categoria, Consegna, Ordinamento -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3 border-t border-slate-100">
+          <div>
+            <label for="categorySelect" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+              Categoria
+            </label>
+            <select id="categorySelect" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#2563EB]">
+              <option value="Tutte">Tutte le categorie</option>
+              <option value="Abbigliamento">Abbigliamento</option>
+              <option value="Sneaker & Calzature">Sneaker &amp; Calzature</option>
+              <option value="Elettronica & Gaming">Elettronica &amp; Gaming</option>
+              <option value="Accessori & Orologi">Accessori &amp; Orologi</option>
+              <option value="Collezionismo & Altro">Collezionismo &amp; Altro</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="deliverySelect" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+              Modalità consegna
+            </label>
+            <select id="deliverySelect" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#2563EB]">
+              <option value="Tutti">Tutte le modalità</option>
+              <option value="Spedizione con corriere">Spedizione con corriere</option>
+              <option value="Ritiro a mano">Ritiro a mano</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="sortSelect" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+              Ordina per
+            </label>
+            <select id="sortSelect" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#2563EB]">
+              <option value="newest">Più recenti</option>
+              <option value="price_asc">Prezzo: dal più basso</option>
+              <option value="price_desc">Prezzo: dal più alto</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Barra Stato Risultati -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 text-xs text-slate-500">
+          <div class="flex items-center gap-2">
+            <span id="resultsSummary" class="font-semibold text-slate-700">Caricamento catalogo...</span>
+            <span id="onlyFavoritesIndicator" class="hidden px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200 font-semibold">
+              Solo Preferiti
+            </span>
+          </div>
+          <div class="flex items-center gap-3">
+            <button type="button" id="btnToggleOnlyFav" class="text-slate-600 hover:text-[#0F172A] font-semibold cursor-pointer">
+              ♥ Mostra solo preferiti
+            </button>
+            <button type="button" id="btnResetFilters" class="text-[#2563EB] hover:underline font-semibold cursor-pointer">
+              Azzera filtri
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Griglia Prodotti -->
+      <div id="catalogGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Generato dinamicamente -->
+      </div>
+
+      <!-- Stato Vuoto -->
+      <div id="emptyCatalogState" class="hidden bg-white rounded-3xl border border-dashed border-slate-300 p-10 text-center space-y-3">
+        <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-500 flex items-center justify-center mx-auto text-lg font-extrabold">
+          RL
+        </div>
+        <h2 class="text-base font-bold text-[#0F172A]">Nessun articolo corrisponde ai filtri attuali</h2>
+        <p class="text-sm text-slate-500 max-w-md mx-auto">
+          Prova a reimpostare la ricerca, cambia categoria oppure pubblica subito un nuovo articolo originale in vetrina.
+        </p>
+        <div class="pt-2 flex flex-wrap justify-center gap-2.5">
+          <button type="button" id="btnEmptyResetAll" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-semibold transition cursor-pointer">
+            Reimposta tutti i filtri
+          </button>
+          <button type="button" id="btnEmptyPublish" class="px-4 py-2 rounded-xl bg-[#0F172A] hover:bg-[#1E293B] text-white text-xs sm:text-sm font-semibold transition cursor-pointer">
+            + Pubblica articolo
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. SEZIONE REGOLE UFFICIALI, GUIDA CONDIZIONI & FAQ -->
+    <section id="regole-faq" class="bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-8 shadow-xs space-y-6">
+      <div class="max-w-3xl">
+        <span class="text-xs font-bold uppercase tracking-wider text-[#2563EB]">Standard &amp; Trasparenza</span>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-[#0F172A] mt-1">
+          Regolamento Ufficiale RL, Guida alle Condizioni e FAQ
+        </h2>
+        <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+          Per garantire un'esperienza chiara, sicura e senza sorprese sia per chi acquista sia per chi pubblica, ogni articolo segue criteri precisi.
+        </p>
+      </div>
+
+      <!-- 3 Colonne Informativa -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="rounded-2xl border border-emerald-200/80 bg-emerald-50/40 p-5 space-y-2">
+          <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-[#059669]">
+            🏷️ Nuovo con cartellino (10/10)
+          </span>
+          <h3 class="text-sm font-bold text-[#0F172A]">Mai indossato né utilizzato</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Articolo pari al nuovo con cartellino originale ancora attaccato, etichette interne integre ed eventuale scatola o custodia originale. Zero difetti o segni di prova.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-amber-200/80 bg-amber-50/40 p-5 space-y-2">
+          <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-[#D97706]">
+            ✦ Usato selezionato (8/10 – 9.5/10)
+          </span>
+          <h3 class="text-sm font-bold text-[#0F172A]">Seconda mano verificata</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Articolo autentico già utilizzato ma in condizioni ottime o pari al nuovo. Ogni eventuale micro-segno, graffio o mancanza di accessori viene dichiarato esplicitamente in scheda.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-5 space-y-2">
+          <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-slate-200 text-slate-800">
+            🛡️ Politica Anti-Contraffazione
+          </span>
+          <h3 class="text-sm font-bold text-[#0F172A]">Solo prodotti originali</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            È severamente vietato pubblicare repliche, imitazioni, articoli privi di etichette identificative o provenienti da canali non ufficiali. Gli annunci non conformi vengono rimossi.
+          </p>
+        </div>
+      </div>
+
+      <!-- Accordion FAQ -->
+      <div class="space-y-2.5 pt-2" id="faqAccordion">
+        <h3 class="text-sm font-bold uppercase tracking-wider text-slate-500 mb-3">Domande Frequenti (FAQ)</h3>
+
+        <div class="faq-item rounded-2xl border border-slate-200 overflow-hidden">
+          <button type="button" class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 bg-white hover:bg-slate-50 transition cursor-pointer">
+            <span class="text-sm font-bold text-[#0F172A]">Come vengono gestiti spedizioni, ritiri e pagamenti?</span>
+            <span class="faq-icon text-slate-400 font-bold text-lg leading-none">+</span>
+          </button>
+          <div class="faq-content hidden px-5 pb-4 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+            Ogni scheda indica se l'articolo è disponibile per <strong>spedizione tracciata con corriere</strong> (imballaggio protetto e codice tracking entro 24/48h) o per <strong>ritiro a mano</strong> nella zona indicata. Inviando una richiesta dalla scheda prodotto puoi concordare metodo di pagamento sicuro e dettagli prima della conferma.
+          </div>
+        </div>
+
+        <div class="faq-item rounded-2xl border border-slate-200 overflow-hidden">
+          <button type="button" class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 bg-white hover:bg-slate-50 transition cursor-pointer">
+            <span class="text-sm font-bold text-[#0F172A]">Posso fare una proposta di prezzo o chiedere foto extra?</span>
+            <span class="faq-icon text-slate-400 font-bold text-lg leading-none">+</span>
+          </button>
+          <div class="faq-content hidden px-5 pb-4 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+            Sì. Aprendo la scheda di qualsiasi articolo trovi il modulo dedicato dove puoi scegliere tra <strong>Acquisto diretto al prezzo indicato</strong>, <strong>Offerta / Proposta di prezzo</strong> oppure <strong>Richiesta foto dettagliate / misure</strong> (ad esempio dettagli di cuciture, etichette o numeri seriali).
+          </div>
+        </div>
+
+        <div class="faq-item rounded-2xl border border-slate-200 overflow-hidden">
+          <button type="button" class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 bg-white hover:bg-slate-50 transition cursor-pointer">
+            <span class="text-sm font-bold text-[#0F172A]">Come faccio a installare RL come App sul mio smartphone o PC?</span>
+            <span class="faq-icon text-slate-400 font-bold text-lg leading-none">+</span>
+          </button>
+          <div class="faq-content hidden px-5 pb-4 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+            RL è progettata come <strong>Progressive Web App (PWA)</strong>. Su <strong>iPhone (Safari)</strong> tocca l'icona <em>Condividi</em> e poi <em>"Aggiungi alla schermata Home"</em>. Su <strong>Android (Chrome)</strong> o <strong>Desktop (Chrome/Edge)</strong> clicca sul pulsante <em>"Installa App"</em> in alto o nel menu del browser per avere l'icona RL dedicata.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer Ufficiale -->
+  <footer class="bg-white border-t border-slate-200 mt-12 py-8 px-4 sm:px-6 lg:px-8 text-xs text-slate-500">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div class="space-y-1">
+        <p class="font-bold text-slate-800 text-sm">RL — Usato selezionato &amp; Nuovo con cartellino</p>
+        <p>Solo articoli 100% originali. Nessuna tolleranza verso merce contraffatta, copie o repliche.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-3">
+        <button type="button" id="btnFooterManage" class="font-semibold text-slate-700 hover:text-[#2563EB] cursor-pointer">
+          Gestione &amp; Backup JSON
+        </button>
+        <span>•</span>
+        <button type="button" id="btnFooterInstall" class="font-semibold text-[#2563EB] hover:underline cursor-pointer">
+          Guida Installazione App
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Barra di Navigazione Inferiore Mobile (App-like) -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200 px-2 py-1.5 flex items-center justify-around" aria-label="Menu rapido mobile">
+    <button type="button" data-mobile-nav="explore" class="mob-nav-btn flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl text-[#0F172A] font-bold text-[11px] cursor-pointer">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="3" y="3" width="7" height="7" rx="1.5" />
+        <rect x="14" y="3" width="7" height="7" rx="1.5" />
+        <rect x="3" y="14" width="7" height="7" rx="1.5" />
+        <rect x="14" y="14" width="7" height="7" rx="1.5" />
+      </svg>
+      <span>Esplora</span>
+    </button>
+
+    <button type="button" data-mobile-nav="publish" class="mob-nav-btn flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl text-slate-600 font-semibold text-[11px] cursor-pointer">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="9" />
+        <path stroke-linecap="round" d="M12 8v8M8 12h8" />
+      </svg>
+      <span>Pubblica</span>
+    </button>
+
+    <button type="button" data-mobile-nav="favorites" class="mob-nav-btn relative flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl text-slate-600 font-semibold text-[11px] cursor-pointer">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" />
+      </svg>
+      <span>Preferiti</span>
+      <span id="navFavBadgeMobile" class="hidden absolute top-1 right-2 min-w-[16px] h-4 px-1 rounded-full bg-rose-600 text-white text-[10px] font-bold flex items-center justify-center">0</span>
+    </button>
+
+    <button type="button" data-mobile-nav="requests" class="mob-nav-btn relative flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl text-slate-600 font-semibold text-[11px] cursor-pointer">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" />
+      </svg>
+      <span>Gestione</span>
+      <span id="navReqBadgeMobile" class="hidden absolute top-1 right-2 min-w-[16px] h-4 px-1 rounded-full bg-[#2563EB] text-white text-[10px] font-bold flex items-center justify-center">0</span>
+    </button>
+  </nav>
+
+  <!-- ===================================================================== -->
+  <!-- MODALE 1: SCHEDA DETTAGLIO ARTICOLO COMPLETA + RICHIESTA/PROPOSTA     -->
+  <!-- ===================================================================== -->
+  <div id="detailModal" class="fixed inset-0 z-40 hidden bg-slate-950/65 backdrop-blur-xs overflow-y-auto p-3 sm:p-5 flex items-center justify-center" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-4xl my-auto overflow-hidden animate-modal">
+      <div class="px-5 sm:px-6 py-4 bg-[#F8FAFC] border-b border-slate-200 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span id="detailCodeBadge" class="px-2.5 py-1 rounded-lg bg-[#0F172A] text-white text-xs font-extrabold tracking-wide shrink-0">#RL-101</span>
+          <span id="detailBreadcrumb" class="text-xs font-medium text-slate-500 truncate">Categoria • Pubblicato</span>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" id="btnDetailFav" class="px-3 py-1.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 inline-flex items-center gap-1.5 transition cursor-pointer">
+            <span id="detailFavHeart">♡</span>
+            <span>Preferito</span>
+          </button>
+          <button type="button" id="btnCloseDetail" aria-label="Chiudi scheda" class="w-9 h-9 rounded-xl bg-slate-200/70 hover:bg-slate-300 text-slate-800 font-bold flex items-center justify-center transition cursor-pointer">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <div id="detailBody" class="p-5 sm:p-7 max-h-[82vh] overflow-y-auto space-y-6">
+        <!-- Popolato dinamicamente -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODALE 2: PUBBLICA ARTICOLO DETTAGLIATO                               -->
+  <!-- ===================================================================== -->
+  <div id="publishModal" class="fixed inset-0 z-40 hidden bg-slate-950/65 backdrop-blur-xs overflow-y-auto p-3 sm:p-5 flex items-center justify-center" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-2xl my-auto overflow-hidden animate-modal">
+      <div class="px-6 py-4 bg-[#F8FAFC] border-b border-slate-200 flex items-center justify-between">
+        <div>
+          <h2 class="text-lg font-extrabold text-[#0F172A]">Pubblica un nuovo articolo su RL</h2>
+          <p class="text-xs text-slate-500">Compila tutti i dettagli specifici per una scheda trasparente e completa.</p>
+        </div>
+        <button type="button" id="btnClosePublish" aria-label="Chiudi modulo" class="w-9 h-9 rounded-xl bg-slate-200/70 hover:bg-slate-300 text-slate-800 font-bold flex items-center justify-center transition cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <form id="publishForm" class="p-6 max-h-[82vh] overflow-y-auto space-y-4" novalidate>
+        <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-3.5 text-xs text-emerald-950">
+          <strong>Promemoria Qualità RL:</strong> inserisci solo articoli autentici (nuovi con cartellino o usati verificati). Indica sempre misure reali ed eventuali segni d'uso.
+        </div>
+
+        <!-- Titolo & Brand -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          <div class="sm:col-span-2">
+            <label for="pubTitle" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
+              Titolo annuncio <span class="text-rose-600">*</span>
+            </label>
+            <input type="text" id="pubTitle" required maxlength="95" placeholder="Es. Giacca Technical Shell Impermeabile" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#2563EB]" />
+          </div>
+          <div>
+            <label for="pubBrand" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
+              Brand / Marca <span class="text-rose-600">*</span>
+            </label>
+            <input type="text" id="pubBrand" required maxlength="50" placeholder="Es. Stone Island / Sony" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#2563EB]" />
+          </div>
+        </div>
+
+        <!-- Categoria, Condizione, Voto Stato -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          <div>
+            <label for="pubCategory" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
+              Categoria <span class="text-rose-600">*</span>
+            </label>
+            <select id="pubCategory" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#2563EB]">
+              <option value="Abbigliamento">Abbigliamento</option>
+              <option value="Sneaker & Calzature">Sneaker &amp; Calzature</option>
+              <option value="Elettronica & Gaming">Elettronica &amp; Gaming</option>
+              <option value="Accessori & Orologi">Accessori &amp; Orologi</option>
+              <option value="Collezionismo & Altro">Collezionismo &amp; Altro</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="pubCondition" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
+              Condizione <span class="text-rose-600">*</span>
+            </label>
+            <select id="pubCondition" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#2563EB]">
+              <option value="Nuovo con cartellino">Nuovo con cartellino</option>
+              <option value="Usato selezionato">Usato selezionato</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="pubGrade" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
+              Stato specifico
+            </label>
+            <select id="pubGrade" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#2563EB]">
+              <option value="10/10 Nuovo con cartellino">10/10 Nuovo con cartellino</option>
+              <option value="9.5/10 Pari al nuovo">9.5/10 Pari al nuovo</option>
+              <option value="9/10 Eccellente">9/10 Eccellente</option>
+              <option value="8.5/10 Ottimo">8.5/10 Ottimo</option>
+              <option value="8/10 Buono con lievi segni">8/10 Buono con lievi segni</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Prezzo, Prezzo Listino Opzionale, Taglia/Specifiche -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          <div>
+            <label for="pubPrice" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
+              Prezzo vendita (€) <span class="text-rose-600">*</span>
+            </label>
+            <input type="number" id="pubPrice" required min="1" max="50000" step="0.50" placeholder="Es. 85" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#2563EB]" />
+          </div>
+
+          <div>
+            <label for="pubRetailPrice" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
+              Prezzo listino (€) <span class="text-slate-400 font-normal">(opz.)</span>
+            </label>
+            <input type="number" id="pubRetailPrice" min="1" max="100000" step="0.50" placeholder="Es. 150" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#2563EB]" />
+          </div>
+
+          <div>
+            <label for="pubSpecs" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
+              Taglia / Misure / Spec. <span class="text-rose-600">*</span>
+            </label>
+            <input type="text" id="pubSpecs" required maxlength="70" placeholder="Es. L (Spalle 48cm) o 128GB" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#2563EB]" />
+          </div>
+        </div>
+
+        <!-- Città, Consegna, Anno/Stagione -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          <div>
+            <label for="pubCity" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
+              Città / Provincia <span class="text-rose-600">*</span>
+            </label>
+            <input type="text" id="pubCity" required maxlength="50" placeholder="Es. Verona (VR)" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#2563EB]" />
+          </div>
+
+          <div>
+            <label for="pubDelivery" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
+              Modalità consegna
+            </label>
+            <select id="pubDelivery" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#2563EB]">
+              <option value="Spedizione con corriere & Ritiro a mano">Spedizione &amp; Ritiro a mano</option>
+              <option value="Spedizione con corriere">Solo Spedizione con corriere</option>
+              <option value="Ritiro a mano">Solo Ritiro a mano</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="pubSeason" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
+              Anno / Stagione <span class="text-slate-400 font-normal">(opz.)</span>
+            </label>
+            <input type="text" id="pubSeason" maxlength="35" placeholder="Es. FW 2025 / 2026" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#2563EB]" />
+          </div>
+        </div>
+
+        <!-- Descrizione & Note Difetti/Cartellino -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="pubDescription" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
+              Descrizione dettagliata <span class="text-rose-600">*</span>
+            </label>
+            <textarea id="pubDescription" rows="3" required maxlength="600" placeholder="Descrivi materiali, vestibilità, funzionamento, accessori inclusi..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#2563EB]"></textarea>
+          </div>
+
+          <div>
+            <label for="pubDefectsNotes" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
+              Note cartellino / scatola / difetti <span class="text-rose-600">*</span>
+            </label>
+            <textarea id="pubDefectsNotes" rows="3" required maxlength="300" placeholder="Es. Cartellino originale intatto e ricevuta presente. Nessun difetto." class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#2563EB]"></textarea>
+          </div>
+        </div>
+
+        <!-- Foto ridimensionata via Canvas oppure Preset Fotografico -->
+        <div class="rounded-2xl bg-[#F8FAFC] border border-slate-200 p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label class="text-xs font-bold uppercase tracking-wider text-slate-700">
+              Immagine articolo (Foto reale ridimensionata o Preset curato)
+            </label>
+            <span class="text-[11px] text-slate-500">Ottimizzazione automatica per storage</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="pubPhotoFile" class="block text-xs font-medium text-slate-600 mb-1">Carica foto dal dispositivo</label>
+              <input type="file" id="pubPhotoFile" accept="image/*" class="block w-full text-xs text-slate-600 file:mr-2.5 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-[#0F172A] file:text-white hover:file:bg-[#1E293B] cursor-pointer" />
+            </div>
+
+            <div>
+              <label for="pubPresetSelect" class="block text-xs font-medium text-slate-600 mb-1">Oppure scegli preset fotografico</label>
+              <select id="pubPresetSelect" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#2563EB]">
+                <option value="auto">Automatico in base alla categoria</option>
+                <option value="apparel">Studio: Capo Abbigliamento / Outerwear</option>
+                <option value="sneaker">Studio: Sneaker &amp; Calzature</option>
+                <option value="tech">Studio: Console / Elettronica</option>
+                <option value="watch">Studio: Orologio / Accessorio</option>
+                <option value="collect">Studio: Collezionismo / Box</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="pubPreviewWrap" class="hidden flex items-center gap-3 pt-1">
+            <img id="pubPreviewImg" src="" alt="Anteprima foto" class="w-16 h-16 rounded-xl object-cover border border-slate-300 bg-white" />
+            <div class="text-xs">
+              <p id="pubPreviewText" class="font-semibold text-slate-800">Immagine pronta</p>
+              <button type="button" id="btnRemovePubPhoto" class="text-rose-600 font-semibold hover:underline mt-0.5 cursor-pointer">
+                Rimuovi foto caricata
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Spunta Obbligatoria Originalità -->
+        <div class="rounded-2xl border border-emerald-300 bg-emerald-50/70 p-4">
+          <label class="flex items-start gap-3 cursor-pointer">
+            <input type="checkbox" id="pubAuthenticCheck" required class="mt-0.5 h-4 w-4 rounded border-emerald-500 text-[#059669] focus:ring-[#059669] cursor-pointer" />
+            <span class="text-xs sm:text-sm text-slate-900 leading-snug">
+              <strong>Dichiaro sotto la mia responsabilità</strong> che l’articolo è <strong>100% originale e autentico</strong> (vietata qualsiasi replica o contraffazione).
+            </span>
+          </label>
+        </div>
+
+        <p id="publishFormError" class="hidden text-xs font-semibold text-rose-600"></p>
+
+        <div class="flex items-center justify-end gap-3 pt-2 border-t border-slate-100">
+          <button type="button" id="btnCancelPublish" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-100 text-xs sm:text-sm font-semibold transition cursor-pointer">
+            Annulla
+          </button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#059669] hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-xs transition cursor-pointer">
+            Pubblica in vetrina RL
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODALE 3: AREA GESTIONE (PREFERITI, RICHIESTE, BACKUP JSON)           -->
+  <!-- ===================================================================== -->
+  <div id="manageModal" class="fixed inset-0 z-40 hidden bg-slate-950/65 backdrop-blur-xs overflow-y-auto p-3 sm:p-5 flex items-center justify-center" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-3xl my-auto overflow-hidden animate-modal">
+      <div class="px-6 py-4 bg-[#F8FAFC] border-b border-slate-200 flex items-center justify-between">
+        <div>
+          <h2 class="text-lg font-extrabold text-[#0F172A]">Area Gestione RL</h2>
+          <p class="text-xs text-slate-500">Preferiti salvati, storico richieste/proposte e backup catalogo JSON.</p>
+        </div>
+        <button type="button" id="btnCloseManage" aria-label="Chiudi area gestione" class="w-9 h-9 rounded-xl bg-slate-200/70 hover:bg-slate-300 text-slate-800 font-bold flex items-center justify-center transition cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <!-- Tab Selettori -->
+      <div class="px-6 pt-4 border-b border-slate-200 flex flex-wrap gap-2 bg-white">
+        <button type="button" data-manage-tab="favorites" class="manage-tab-btn px-4 py-2.5 text-xs sm:text-sm font-bold border-b-2 border-[#0F172A] text-[#0F172A] cursor-pointer">
+          Preferiti (<span id="tabFavCount">0</span>)
+        </button>
+        <button type="button" data-manage-tab="requests" class="manage-tab-btn px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 cursor-pointer">
+          Richieste &amp; Proposte (<span id="tabReqCount">0</span>)
+        </button>
+        <button type="button" data-manage-tab="items" class="manage-tab-btn px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 cursor-pointer">
+          I miei annunci &amp; Backup
+        </button>
+      </div>
+
+      <div id="manageModalBody" class="p-6 max-h-[75vh] overflow-y-auto space-y-4">
+        <!-- Popolato dinamicamente -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODALE 4: GUIDA INSTALLAZIONE APP (PWA) SU IOS, ANDROID E DESKTOP     -->
+  <!-- ===================================================================== -->
+  <div id="installModal" class="fixed inset-0 z-40 hidden bg-slate-950/65 backdrop-blur-xs overflow-y-auto p-3 sm:p-5 flex items-center justify-center" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-xl my-auto overflow-hidden animate-modal">
+      <div class="px-6 py-4 bg-[#0F172A] text-white flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center font-extrabold text-sm">RL</div>
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold">Installa RL come App (PWA)</h2>
+            <p class="text-xs text-slate-300">Accesso rapido dalla schermata Home senza barre del browser</p>
+          </div>
+        </div>
+        <button type="button" id="btnCloseInstall" aria-label="Chiudi guida installazione" class="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold flex items-center justify-center transition cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <div class="p-6 space-y-4 text-xs sm:text-sm text-slate-700">
+        <!-- Pulsante installazione nativa browser (se supportato) -->
+        <div id="nativeInstallBanner" class="hidden rounded-2xl bg-blue-50 border border-blue-200 p-4 flex items-center justify-between gap-3">
+          <div>
+            <p class="font-bold text-[#0F172A]">Installazione diretta disponibile</p>
+            <p class="text-xs text-slate-600 mt-0.5">Il tuo browser supporta l'installazione immediata di RL.</p>
+          </div>
+          <button type="button" id="btnTriggerNativeInstall" class="px-4 py-2 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white text-xs font-bold shrink-0 cursor-pointer">
+            Installa ora
+          </button>
+        </div>
+
+        <div class="space-y-3">
+          <div class="rounded-2xl border border-slate-200 p-4 bg-[#F8FAFC]">
+            <p class="font-bold text-[#0F172A] mb-1">1. Su iPhone e iPad (Safari)</p>
+            <ol class="list-decimal list-inside space-y-1 text-xs text-slate-600">
+              <li>Apri il sito <strong>RL</strong> utilizzando <strong>Safari</strong>.</li>
+              <li>Tocca l'icona <strong>Condividi</strong> (quadrato con freccia verso l'alto) in basso.</li>
+              <li>Scorri e seleziona <strong>"Aggiungi alla schermata Home"</strong>, poi tocca <strong>Aggiungi</strong>.</li>
+            </ol>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 p-4 bg-[#F8FAFC]">
+            <p class="font-bold text-[#0F172A] mb-1">2. Su Android (Google Chrome)</p>
+            <ol class="list-decimal list-inside space-y-1 text-xs text-slate-600">
+              <li>Apri <strong>RL</strong> su <strong>Chrome</strong>.</li>
+              <li>Tocca i <strong>tre puntini (⋮)</strong> in alto a destra.</li>
+              <li>Seleziona <strong>"Installa app"</strong> o <strong>"Aggiungi a schermata Home"</strong>.</li>
+            </ol>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 p-4 bg-[#F8FAFC]">
+            <p class="font-bold text-[#0F172A] mb-1">3. Su PC / Mac (Chrome o Edge)</p>
+            <ol class="list-decimal list-inside space-y-1 text-xs text-slate-600">
+              <li>Guarda nella barra degli indirizzi in alto a destra.</li>
+              <li>Clicca sull'icona <strong>Installa RL</strong> (monitor con freccia) e conferma.</li>
+            </ol>
+          </div>
+        </div>
+
+        <p class="text-[11px] text-slate-500">
+          Nota tecnica: per l'installazione PWA completa su smartphone è necessario aprire la pagina da un indirizzo HTTPS (es. GitHub Pages, Vercel, Netlify o hosting gratuito).
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Input nascosto per importazione JSON -->
+  <input type="file" id="importJsonInput" accept="application/json,.json" class="hidden" />
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT APPLICATIVO COMPLETO + PWA SETUP                           -->
+  <!-- ===================================================================== -->
+  <script>
+    (function () {
+      "use strict";
+
+      /* -------------------------------------------------------------------
+       * 1. PREDISPOSIZIONE TECNICA PWA (Manifest Dinamico + Service Worker)
+       * ------------------------------------------------------------------- */
+      function initPWA() {
+        try {
+          const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#0F172A"/><text x="256" y="312" text-anchor="middle" fill="#FFFFFF" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="216" letter-spacing="-8">RL</text><circle cx="392" cy="384" r="40" fill="#059669"/></svg>`;
+          const iconDataUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(iconSvg);
+
+          const manifestObj = {
+            name: "RL — Usato selezionato & Nuovo con cartellino",
+            short_name: "RL",
+            description: "Vetrina ufficiale per articoli 100% originali: usato selezionato e nuovo con cartellino.",
+            start_url: "./",
+            scope: "./",
+            display: "standalone",
+            orientation: "portrait-primary",
+            background_color: "#F8FAFC",
+            theme_color: "#0F172A",
+            lang: "it-IT",
+            icons: [
+              {
+                src: iconDataUrl,
+                sizes: "192x192",
+                type: "image/svg+xml",
+                purpose: "any maskable"
+              },
+              {
+                src: iconDataUrl,
+                sizes: "512x512",
+                type: "image/svg+xml",
+                purpose: "any maskable"
+              }
+            ]
+          };
+
+          const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
+          const manifestUrl = URL.createObjectURL(manifestBlob);
+          const linkEl = document.createElement("link");
+          linkEl.rel = "manifest";
+          linkEl.href = manifestUrl;
+          document.head.appendChild(linkEl);
+        } catch (err) {
+          console.warn("Manifest PWA dinamico non applicato:", err);
+        }
+
+        // Registrazione Service Worker inline sicura (gestisce anche sandbox/iframe)
+        if ("serviceWorker" in navigator && (window.location.protocol === "https:" || window.location.hostname === "localhost")) {
+          try {
+            const swCode = `
+              const CACHE_NAME = 'rl-pwa-v1';
+              self.addEventListener('install', (event) => {
+                self.skipWaiting();
+              });
+              self.addEventListener('activate', (event) => {
+                event.waitUntil(self.clients.claim());
+              });
+              self.addEventListener('fetch', (event) => {
+                if (event.request.method !== 'GET') return;
+                event.respondWith(
+                  fetch(event.request)
+                    .then((response) => {
+                      const copy = response.clone();
+                      caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy)).catch(() => {});
+                      return response;
+                    })
+                    .catch(() => caches.match(event.request))
+                );
+              });
+            `;
+            const swBlob = new Blob([swCode], { type: "application/javascript" });
+            const swUrl = URL.createObjectURL(swBlob);
+            navigator.serviceWorker.register(swUrl).catch(() => {
+              // Ignorato silenziosamente se l'ambiente sandbox blocca Blob SW
+            });
+          } catch (_) {
+            // Ambiente protetto/sandbox
+          }
+        }
+      }
+
+      /* -------------------------------------------------------------------
+       * 2. CHIAVI STORAGE & DATI DEMO REALISTICI IN ITALIANO
+       * ------------------------------------------------------------------- */
+      const STORAGE_KEYS = {
+        ITEMS: "rl_official_items_v2",
+        FAVORITES: "rl_official_favorites_v2",
+        REQUESTS: "rl_official_requests_v2"
+      };
+
+      function buildStudioArtwork(category, brand, title, badgeText) {
+        const themes = {
+          "Abbigliamento": { c1: "#0F172A", c2: "#1E293B", accent: "#059669" },
+          "Sneaker & Calzature": { c1: "#1E293B", c2: "#0F172A", accent: "#2563EB" },
+          "Elettronica & Gaming": { c1: "#090D16", c2: "#1E293B", accent: "#0284C7" },
+          "Accessori & Orologi": { c1: "#18181B", c2: "#27272A", accent: "#D97706" },
+          "Collezionismo & Altro": { c1: "#1E1B4B", c2: "#0F172A", accent: "#059669" }
+        };
+        const t = themes[category] || { c1: "#0F172A", c2: "#1E293B", accent: "#059669" };
+        const safeBrand = escapeXml((brand || "RL").toUpperCase());
+        const safeTitle = escapeXml((title || "").slice(0, 34));
+        const safeCat = escapeXml(category || "Articolo Selezionato");
+        const safeBadge = escapeXml(badgeText || "100% ORIGINALE");
+
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="640" viewBox="0 0 900 640">
+          <defs>
+            <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${t.c1}"/>
+              <stop offset="100%" stop-color="${t.c2}"/>
+            </linearGradient>
+          </defs>
+          <rect width="900" height="640" fill="url(#bg)"/>
+          <circle cx="760" cy="110" r="170" fill="${t.accent}" fill-opacity="0.14"/>
+          <circle cx="140" cy="540" r="190" fill="#FFFFFF" fill-opacity="0.04"/>
+          <rect x="56" y="56" width="788" height="528" rx="32" fill="#FFFFFF" fill-opacity="0.04" stroke="#FFFFFF" stroke-opacity="0.14"/>
+          <rect x="96" y="102" width="230" height="40" rx="12" fill="${t.accent}" fill-opacity="0.24" stroke="${t.accent}" stroke-opacity="0.6"/>
+          <text x="116" y="128" fill="#FFFFFF" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="700" letter-spacing="1">${safeBadge}</text>
+          <text x="96" y="235" fill="#94A3B8" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="700" letter-spacing="2">${safeBrand}</text>
+          <text x="96" y="295" fill="#FFFFFF" font-family="Inter,Arial,sans-serif" font-size="40" font-weight="800">${safeTitle}</text>
+          <text x="96" y="346" fill="#CBD5E1" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="500">${safeCat}</text>
+          <line x1="96" y1="455" x2="804" y2="455" stroke="#FFFFFF" stroke-opacity="0.12"/>
+          <text x="96" y="510" fill="#FFFFFF" font-family="Inter,Arial,sans-serif" font-size="24" font-weight="800">RL</text>
+          <text x="142" y="510" fill="#94A3B8" font-family="Inter,Arial,sans-serif" font-size="18" font-weight="500">Vetrina Ufficiale • Autenticità Dichiarata</text>
+        </svg>`;
+        return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+      }
+
+      function escapeXml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&apos;");
+      }
+
+      function getInitialDemoItems() {
+        return [
+          {
+            id: "rl-101",
+            code: "#RL-101",
+            title: "Overshirt in Cotone Organico Garzato Blu Notte",
+            brand: "Carhartt WIP",
+            category: "Abbigliamento",
+            condition: "Nuovo con cartellino",
+            grade: "10/10 Nuovo con cartellino",
+            price: 88,
+            retailPrice: 139,
+            specs: "Taglia L • Spalle 49cm, Torace 58cm, Lunghezza 73cm",
+            city: "Verona (VR)",
+            delivery: "Spedizione con corriere & Ritiro a mano",
+            season: "FW 2025",
+            description: "Overshirt originale mai indossata, completa di cartellino pendente e bottoni di ricambio cuciti all'interno. Tessuto robusto 100% cotone, ideale per mezza stagione.",
+            defectsNotes: "Nessun difetto. Cartellino originale intatto e etichetta interna con codice verifica.",
+            sellerName: "Gestione RL • Verona",
+            authentic: true,
+            isCustom: false,
+            image: buildStudioArtwork("Abbigliamento", "Carhartt WIP", "Overshirt Cotone Blu Notte", "NUOVO CON CARTELLINO"),
+            createdAt: new Date(Date.now() - 1000 * 60 * 60 * 3).toISOString()
+          },
+          {
+            id: "rl-102",
+            code: "#RL-102",
+            title: "Sneaker Running Pelle Scamosciata & Mesh Grigio",
+            brand: "New Balance",
+            category: "Sneaker & Calzature",
+            condition: "Usato selezionato",
+            grade: "9/10 Eccellente",
+            price: 95,
+            retailPrice: 170,
+            specs: "EU 42.5 / US 9 / 27 cm",
+            city: "Milano (MI)",
+            delivery: "Spedizione con corriere",
+            season: "2024",
+            description: "Indossate poche volte con soletta protettiva. Tomaia in suede e mesh traspirante pulita e igienizzata, battistrada al 95% senza cedimenti sull'intersuola.",
+            defectsNotes: "Leggerissimi segni fisiologici sotto la suola. Scatola originale inclusa.",
+            sellerName: "Selezione RL • Milano",
+            authentic: true,
+            isCustom: false,
+            image: buildStudioArtwork("Sneaker & Calzature", "New Balance", "Sneaker Suede & Mesh 42.5", "USATO 9/10"),
+            createdAt: new Date(Date.now() - 1000 * 60 * 60 * 14).toISOString()
+          },
+          {
+            id: "rl-103",
+            code: "#RL-103",
+            title: "Console Portatile OLED 64GB + Custodia Rigida",
+            brand: "Nintendo",
+            category: "Elettronica & Gaming",
+            condition: "Usato selezionato",
+            grade: "9.5/10 Pari al nuovo",
+            price: 215,
+            retailPrice: 349,
+            specs: "Modello OLED 7\" • 64GB • Seriale verificato",
+            city: "Verona (VR)",
+            delivery: "Spedizione con corriere & Ritiro a mano",
+            season: "2024",
+            description: "Console completa di dock TV, Joy-Con bianchi senza alcun drift, alimentatore originale, cavo HDMI e custodia da viaggio rigida. Pellicola in vetro applicata dal primo giorno.",
+            defectsNotes: "Schermo immacolato, lievissimo segno sul retro del dock. Scatola originale presente.",
+            sellerName: "Gestione RL • Verona",
+            authentic: true,
+            isCustom: false,
+            image: buildStudioArtwork("Elettronica & Gaming", "Nintendo", "Console OLED 64GB + Box", "USATO 9.5/10"),
+            createdAt: new Date(Date.now() - 1000 * 60 * 60 * 28).toISOString()
+          },
+          {
+            id: "rl-104",
+            code: "#RL-104",
+            title: "Cronografo Acciaio Inox Quadrante Antracite 40mm",
+            brand: "Seiko",
+            category: "Accessori & Orologi",
+            condition: "Nuovo con cartellino",
+            grade: "10/10 Nuovo con cartellino",
+            price: 165,
+            retailPrice: 240,
+            specs: "Cassa 40mm • Vetro Hardlex • Impermeabilità 10 ATM",
+            city: "Bologna (BO)",
+            delivery: "Spedizione con corriere",
+            season: "Collezione Attuale",
+            description: "Orologio nuovo mai regolato al polso, con pellicole protettive su fondello e bracciale, cartellino referenza, manuale e garanzia timbrata.",
+            defectsNotes: "Condizioni da vetrina (10/10). Full set con cofanetto originale.",
+            sellerName: "Selezione RL • Bologna",
+            authentic: true,
+            isCustom: false,
+            image: buildStudioArtwork("Accessori & Orologi", "Seiko", "Cronografo Acciaio 40mm", "NUOVO CON CARTELLINO"),
+            createdAt: new Date(Date.now() - 1000 * 60 * 60 * 44).toISOString()
+          },
+          {
+            id: "rl-105",
+            code: "#RL-105",
+            title: "Giacca Shell Antivento Impermeabile Leggera",
+            brand: "The North Face",
+            category: "Abbigliamento",
+            condition: "Usato selezionato",
+            grade: "8.5/10 Ottimo",
+            price: 74,
+            retailPrice: 140,
+            specs: "Taglia M • Spalle 45cm, Torace 54cm, Lunghezza 69cm",
+            city: "Padova (PD)",
+            delivery: "Spedizione con corriere & Ritiro a mano",
+            season: "SS 2024",
+            description: "Guscio impermeabile con cappuccio regolabile, zip termosaldate e ologramma di autenticità interno intatto. Ottima per pioggia e vento senza ingombro.",
+            defectsNotes: "Piccolo alone quasi invisibile vicino al polsino sinistro (evidenziabile in foto extra).",
+            sellerName: "Selezione RL • Padova",
+            authentic: true,
+            isCustom: false,
+            image: buildStudioArtwork("Abbigliamento", "The North Face", "Shell Antivento Taglia M", "USATO 8.5/10"),
+            createdAt: new Date(Date.now() - 1000 * 60 * 60 * 66).toISOString()
+          },
+          {
+            id: "rl-106",
+            code: "#RL-106",
+            title: "Cofano Edizione Limitata + Artbook Cartonato",
+            brand: "Panini / Edizione Ufficiale",
+            category: "Collezionismo & Altro",
+            condition: "Nuovo con cartellino",
+            grade: "10/10 Nuovo sigillato",
+            price: 49,
+            retailPrice: 69,
+            specs: "Box rigido • 320 pagine • Sigillo editoriale",
+            city: "Verona (VR)",
+            delivery: "Spedizione con corriere & Ritiro a mano",
+            season: "Tiratura Limitata",
+            description: "Box da collezione ancora avvolto nel cellophane originale con bollino editoriale e cartellino prezzo sul retro. Spedizione con imballo anti-urto rinforzato.",
+            defectsNotes: "Angoli perfetti, nessuna ammaccatura, sigillo originale integro.",
+            sellerName: "Gestione RL • Verona",
+            authentic: true,
+            isCustom: false,
+            image: buildStudioArtwork("Collezionismo & Altro", "Edizione Ufficiale", "Box Limitato + Artbook", "NUOVO SIGILLATO"),
+            createdAt: new Date(Date.now() - 1000 * 60 * 60 * 90).toISOString()
+          }
+        ];
+      }
+
+      /* -------------------------------------------------------------------
+       * 3. STATO APPLICATIVO
+       * ------------------------------------------------------------------- */
+      let state = {
+        items: [],
+        favorites: [],
+        requests: [],
+        searchQuery: "",
+        conditionFilter: "Tutti",
+        categoryFilter: "Tutte",
+        deliveryFilter: "Tutti",
+        sortBy: "newest",
+        onlyFavorites: false,
+        activeDetailId: null,
+        activeManageTab: "favorites",
+        uploadedPhotoDataUrl: "",
+        deferredInstallPrompt: null
+      };
+
+      /* -------------------------------------------------------------------
+       * 4. RIFERIMENTI ELEMENTI DOM
+       * ------------------------------------------------------------------- */
+      const els = {
+        statActiveCount: document.getElementById("statActiveCount"),
+        statNewTagCount: document.getElementById("statNewTagCount"),
+        statUsedCount: document.getElementById("statUsedCount"),
+        statRequestsCount: document.getElementById("statRequestsCount"),
+
+        navFavBadgeDesktop: document.getElementById("navFavBadgeDesktop"),
+        navReqBadgeDesktop: document.getElementById("navReqBadgeDesktop"),
+        navFavBadgeMobile: document.getElementById("navFavBadgeMobile"),
+        navReqBadgeMobile: document.getElementById("navReqBadgeMobile"),
+
+        searchInput: document.getElementById("searchInput"),
+        btnClearSearch: document.getElementById("btnClearSearch"),
+        conditionFilterGroup: document.getElementById("conditionFilterGroup"),
+        categorySelect: document.getElementById("categorySelect"),
+        deliverySelect: document.getElementById("deliverySelect"),
+        sortSelect: document.getElementById("sortSelect"),
+        resultsSummary: document.getElementById("resultsSummary"),
+        onlyFavoritesIndicator: document.getElementById("onlyFavoritesIndicator"),
+        btnToggleOnlyFav: document.getElementById("btnToggleOnlyFav"),
+        btnResetFilters: document.getElementById("btnResetFilters"),
+
+        catalogGrid: document.getElementById("catalogGrid"),
+        emptyCatalogState: document.getElementById("emptyCatalogState"),
+        btnEmptyResetAll: document.getElementById("btnEmptyResetAll"),
+        btnEmptyPublish: document.getElementById("btnEmptyPublish"),
+
+        detailModal: document.getElementById("detailModal"),
+        detailCodeBadge: document.getElementById("detailCodeBadge"),
+        detailBreadcrumb: document.getElementById("detailBreadcrumb"),
+        detailBody: document.getElementById("detailBody"),
+        btnDetailFav: document.getElementById("btnDetailFav"),
+        detailFavHeart: document.getElementById("detailFavHeart"),
+        btnCloseDetail: document.getElementById("btnCloseDetail"),
+
+        publishModal: document.getElementById("publishModal"),
+        publishForm: document.getElementById("publishForm"),
+        btnHeaderPublish: document.getElementById("btnHeaderPublish"),
+        btnClosePublish: document.getElementById("btnClosePublish"),
+        btnCancelPublish: document.getElementById("btnCancelPublish"),
+        pubTitle: document.getElementById("pubTitle"),
+        pubBrand: document.getElementById("pubBrand"),
+        pubCategory: document.getElementById("pubCategory"),
+        pubCondition: document.getElementById("pubCondition"),
+        pubGrade: document.getElementById("pubGrade"),
+        pubPrice: document.getElementById("pubPrice"),
+        pubRetailPrice: document.getElementById("pubRetailPrice"),
+        pubSpecs: document.getElementById("pubSpecs"),
+        pubCity: document.getElementById("pubCity"),
+        pubDelivery: document.getElementById("pubDelivery"),
+        pubSeason: document.getElementById("pubSeason"),
+        pubDescription: document.getElementById("pubDescription"),
+        pubDefectsNotes: document.getElementById("pubDefectsNotes"),
+        pubPhotoFile: document.getElementById("pubPhotoFile"),
+        pubPresetSelect: document.getElementById("pubPresetSelect"),
+        pubPreviewWrap: document.getElementById("pubPreviewWrap"),
+        pubPreviewImg: document.getElementById("pubPreviewImg"),
+        pubPreviewText: document.getElementById("pubPreviewText"),
+        btnRemovePubPhoto: document.getElementById("btnRemovePubPhoto"),
+        pubAuthenticCheck: document.getElementById("pubAuthenticCheck"),
+        publishFormError: document.getElementById("publishFormError"),
+
+        manageModal: document.getElementById("manageModal"),
+        btnCloseManage: document.getElementById("btnCloseManage"),
+        manageModalBody: document.getElementById("manageModalBody"),
+        tabFavCount: document.getElementById("tabFavCount"),
+        tabReqCount: document.getElementById("tabReqCount"),
+        btnFooterManage: document.getElementById("btnFooterManage"),
+
+        installModal: document.getElementById("installModal"),
+        btnOpenInstallModal: document.getElementById("btnOpenInstallModal"),
+        btnHeroInstall: document.getElementById("btnHeroInstall"),
+        btnFooterInstall: document.getElementById("btnFooterInstall"),
+        btnCloseInstall: document.getElementById("btnCloseInstall"),
+        nativeInstallBanner: document.getElementById("nativeInstallBanner"),
+        btnTriggerNativeInstall: document.getElementById("btnTriggerNativeInstall"),
+
+        importJsonInput: document.getElementById("importJsonInput"),
+        toastContainer: document.getElementById("toastContainer")
+      };
+
+      /* -------------------------------------------------------------------
+       * 5. PERSISTENZA LOCALSTORAGE & UTILITY
+       * ------------------------------------------------------------------- */
+      function loadStateFromStorage() {
+        try {
+          const savedItems = JSON.parse(localStorage.getItem(STORAGE_KEYS.ITEMS) || "null");
+          if (Array.isArray(savedItems) && savedItems.length > 0) {
+            state.items = savedItems.filter((item) => item && item.authentic !== false);
+          } else {
+            state.items = getInitialDemoItems();
+            saveItemsToStorage();
+          }
+        } catch (_) {
+          state.items = getInitialDemoItems();
+        }
+
+        try {
+          const savedFavs = JSON.parse(localStorage.getItem(STORAGE_KEYS.FAVORITES) || "[]");
+          state.favorites = Array.isArray(savedFavs) ? savedFavs : [];
+        } catch (_) {
+          state.favorites = [];
+        }
+
+        try {
+          const savedReqs = JSON.parse(localStorage.getItem(STORAGE_KEYS.REQUESTS) || "[]");
+          state.requests = Array.isArray(savedReqs) ? savedReqs : [];
+        } catch (_) {
+          state.requests = [];
+        }
+      }
+
+      function saveItemsToStorage() {
+        try {
+          localStorage.setItem(STORAGE_KEYS.ITEMS, JSON.stringify(state.items));
+        } catch (err) {
+          showToast("Spazio locale quasi pieno: usa immagini più leggere o fai un backup JSON.", "warning");
+        }
+      }
+
+      function saveFavoritesToStorage() {
+        try {
+          localStorage.setItem(STORAGE_KEYS.FAVORITES, JSON.stringify(state.favorites));
+        } catch (_) {}
+      }
+
+      function saveRequestsToStorage() {
+        try {
+          localStorage.setItem(STORAGE_KEYS.REQUESTS, JSON.stringify(state.requests));
+        } catch (_) {}
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#039;");
+      }
+
+      function formatEuro(val) {
+        const n = Number(val);
+        if (Number.isNaN(n)) return "0 €";
+        return new Intl.NumberFormat("it-IT", {
+          style: "currency",
+          currency: "EUR",
+          minimumFractionDigits: n % 1 === 0 ? 0 : 2,
+          maximumFractionDigits: 2
+        }).format(n);
+      }
+
+      function formatShortDate(iso) {
+        try {
+          const d = new Date(iso);
+          if (Number.isNaN(d.getTime())) return "Recente";
+          return new Intl.DateTimeFormat("it-IT", { day: "2-digit", month: "short", year: "numeric" }).format(d);
+        } catch (_) {
+          return "Recente";
+        }
+      }
+
+      function calcDiscountPercent(price, retailPrice) {
+        const p = Number(price);
+        const r = Number(retailPrice);
+        if (!r || r <= p || p <= 0) return 0;
+        return Math.round(((r - p) / r) * 100);
+      }
+
+      function showToast(message, type = "success") {
+        const themes = {
+          success: "bg-[#0F172A] text-white border-emerald-500/60",
+          warning: "bg-amber-950 text-amber-50 border-amber-500/60",
+          error: "bg-rose-950 text-rose-50 border-rose-500/60"
+        };
+        const icons = { success: "✓", warning: "!", error: "✕" };
+
+        const el = document.createElement("div");
+        el.className = `pointer-events-auto animate-toast flex items-start gap-2.5 rounded-2xl border px-4 py-3 text-xs sm:text-sm shadow-xl ${themes[type] || themes.success}`;
+        el.innerHTML = `
+          <span class="font-extrabold text-emerald-400 mt-0.5">${icons[type] || "•"}</span>
+          <span class="flex-1 leading-snug">${escapeHtml(message)}</span>
+        `;
+        els.toastContainer.appendChild(el);
+
+        setTimeout(() => {
+          el.style.opacity = "0";
+          el.style.transition = "opacity 0.25s ease";
+          setTimeout(() => el.remove(), 260);
+        }, 3500);
+      }
+
+      /* -------------------------------------------------------------------
+       * 6. OTTIMIZZAZIONE IMMAGINE CARICATA VIA CANVAS
+       * ------------------------------------------------------------------- */
+      function resizeImageFileToDataUrl(file, maxWidth = 960, quality = 0.82) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = function (ev) {
+            const img = new Image();
+            img.onload = function () {
+              try {
+                let w = img.width;
+                let h = img.height;
+                if (w > maxWidth) {
+                  h = Math.round((h * maxWidth) / w);
+                  w = maxWidth;
+                }
+                const canvas = document.createElement("canvas");
+                canvas.width = w;
+                canvas.height = h;
+                const ctx = canvas.getContext("2d");
+                ctx.drawImage(img, 0, 0, w, h);
+                resolve(canvas.toDataURL("image/jpeg", quality));
+              } catch (err) {
+                reject(err);
+              }
+            };
+            img.onerror = reject;
+            img.src = ev.target.result;
+          };
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+      }
+
+      /* -------------------------------------------------------------------
+       * 7. FILTRAGGIO, ORDINAMENTO E RENDER CATALOGO
+       * ------------------------------------------------------------------- */
+      function getFilteredAndSortedItems() {
+        const q = state.searchQuery.trim().toLowerCase();
+
+        const filtered = state.items.filter((item) => {
+          if (state.onlyFavorites && !state.favorites.includes(item.id)) {
+            return false;
+          }
+
+          if (state.conditionFilter !== "Tutti" && item.condition !== state.conditionFilter) {
+            return false;
+          }
+
+          if (state.categoryFilter !== "Tutte" && item.category !== state.categoryFilter) {
+            return false;
+          }
+
+          if (state.deliveryFilter !== "Tutti") {
+            const del = (item.delivery || "").toLowerCase();
+            if (state.deliveryFilter === "Spedizione con corriere" && !del.includes("spedizione")) return false;
+            if (state.deliveryFilter === "Ritiro a mano" && !del.includes("ritiro")) return false;
+          }
+
+          if (q) {
+            const blob = `${item.code} ${item.title} ${item.brand} ${item.category} ${item.specs} ${item.city} ${item.description}`.toLowerCase();
+            if (!blob.includes(q)) return false;
+          }
+
+          return true;
+        });
+
+        const sorted = [...filtered];
+        if (state.sortBy === "price_asc") {
+          sorted.sort((a, b) => Number(a.price) - Number(b.price));
+        } else if (state.sortBy === "price_desc") {
+          sorted.sort((a, b) => Number(b.price) - Number(a.price));
+        } else {
+          sorted.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+        }
+
+        return sorted;
+      }
+
+      function updateCountersAndBadges() {
+        const total = state.items.length;
+        const newTag = state.items.filter((i) => i.condition === "Nuovo con cartellino").length;
+        const used = state.items.filter((i) => i.condition === "Usato selezionato").length;
+        const favCount = state.favorites.filter((id) => state.items.some((it) => it.id === id)).length;
+        const reqCount = state.requests.length;
+
+        els.statActiveCount.textContent = String(total);
+        els.statNewTagCount.textContent = String(newTag);
+        els.statUsedCount.textContent = String(used);
+        els.statRequestsCount.textContent = String(reqCount);
+
+        els.navFavBadgeDesktop.textContent = String(favCount);
+        els.navReqBadgeDesktop.textContent = String(reqCount);
+        els.tabFavCount.textContent = String(favCount);
+        els.tabReqCount.textContent = String(reqCount);
+
+        els.navFavBadgeMobile.textContent = String(favCount);
+        els.navFavBadgeMobile.classList.toggle("hidden", favCount === 0);
+
+        els.navReqBadgeMobile.textContent = String(reqCount);
+        els.navReqBadgeMobile.classList.toggle("hidden", reqCount === 0);
+      }
+
+      function renderConditionPills() {
+        els.conditionFilterGroup.querySelectorAll(".cond-pill").forEach((btn) => {
+          const val = btn.dataset.condition;
+          const active = val === state.conditionFilter;
+          if (val === "Tutti") {
+            btn.className = active
+              ? "cond-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#0F172A] text-white shadow-xs transition cursor-pointer"
+              : "cond-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer";
+          } else if (val === "Nuovo con cartellino") {
+            btn.className = active
+              ? "cond-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#059669] text-white shadow-xs transition cursor-pointer"
+              : "cond-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-50 text-[#059669] border border-emerald-200 hover:bg-emerald-100 transition cursor-pointer";
+          } else {
+            btn.className = active
+              ? "cond-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#D97706] text-white shadow-xs transition cursor-pointer"
+              : "cond-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-50 text-[#D97706] border border-amber-200 hover:bg-amber-100 transition cursor-pointer";
+          }
+        });
+      }
+
+      function renderConditionBadgeHtml(condition) {
+        if (condition === "Nuovo con cartellino") {
+          return `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#059669] text-white shadow-xs">
+            <span>🏷️</span>
+            <span>Nuovo con cartellino</span>
+          </span>`;
+        }
+        return `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#D97706] text-white shadow-xs">
+          <span>✦</span>
+          <span>Usato selezionato</span>
+        </span>`;
+      }
+
+      function renderCatalog() {
+        updateCountersAndBadges();
+        renderConditionPills();
+
+        els.btnClearSearch.classList.toggle("hidden", state.searchQuery.trim().length === 0);
+        els.onlyFavoritesIndicator.classList.toggle("hidden", !state.onlyFavorites);
+        els.btnToggleOnlyFav.textContent = state.onlyFavorites ? "♥ Mostra tutti gli articoli" : "♥ Mostra solo preferiti";
+
+        const list = getFilteredAndSortedItems();
+        els.resultsSummary.textContent =
+          list.length === 1 ? "1 articolo disponibile" : `${list.length} articoli disponibili`;
+
+        if (list.length === 0) {
+          els.catalogGrid.innerHTML = "";
+          els.emptyCatalogState.classList.remove("hidden");
+          return;
+        }
+
+        els.emptyCatalogState.classList.add("hidden");
+
+        els.catalogGrid.innerHTML = list
+          .map((item) => {
+            const isFav = state.favorites.includes(item.id);
+            const discount = calcDiscountPercent(item.price, item.retailPrice);
+            const fallbackImg = buildStudioArtwork(item.category, item.brand, item.title, "100% ORIGINALE");
+
+            return `
+              <article class="bg-white rounded-3xl border border-slate-200/90 hover:border-slate-300 shadow-xs hover:shadow-md transition-all duration-200 flex flex-col overflow-hidden group">
+                <!-- Immagine & Badge -->
+                <div class="relative aspect-[16/11] bg-slate-100 overflow-hidden cursor-pointer" data-open-detail="${escapeHtml(item.id)}">
+                  <img
+                    src="${escapeHtml(item.image || fallbackImg)}"
+                    alt="${escapeHtml(item.title)}"
+                    loading="lazy"
+                    onerror="this.onerror=null;this.src='${escapeHtml(fallbackImg)}';"
+                    class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
+                  />
+                  <div class="absolute top-3 left-3 flex flex-wrap items-center gap-1.5 pr-12">
+                    ${renderConditionBadgeHtml(item.condition)}
+                  </div>
+
+                  <!-- Bottone Preferiti -->
+                  <button
+                    type="button"
+                    data-toggle-fav="${escapeHtml(item.id)}"
+                    aria-label="${isFav ? "Rimuovi dai preferiti" : "Salva nei preferiti"}"
+                    class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/95 hover:bg-white shadow-sm flex items-center justify-center text-base transition cursor-pointer ${isFav ? "text-rose-600" : "text-slate-500 hover:text-rose-600"}"
+                  >
+                    ${isFav ? "♥" : "♡"}
+                  </button>
+
+                  <!-- Codice Univoco + Risparmio -->
+                  <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2">
+                    <span class="px-2.5 py-1 rounded-lg bg-[#0F172A]/85 backdrop-blur-xs text-white text-[11px] font-extrabold tracking-wide">
+                      ${escapeHtml(item.code)}
+                    </span>
+                    ${discount > 0 ? `<span class="px-2 py-0.5 rounded-lg bg-emerald-500 text-white text-[11px] font-bold">-${discount}% listino</span>` : ""}
+                  </div>
+                </div>
+
+                <!-- Corpo Card -->
+                <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+                  <div class="space-y-2">
+                    <div class="flex items-center justify-between gap-2 text-xs">
+                      <span class="font-extrabold uppercase tracking-wider text-[#2563EB] truncate">${escapeHtml(item.brand)}</span>
+                      <span class="text-slate-400 shrink-0">${escapeHtml(item.category)}</span>
+                    </div>
+
+                    <h3
+                      class="text-base font-bold text-[#0F172A] line-clamp-2 leading-snug hover:text-[#2563EB] transition cursor-pointer"
+                      data-open-detail="${escapeHtml(item.id)}"
+                    >
+                      ${escapeHtml(item.title)}
+                    </h3>
+
+                    <!-- Specifiche / Taglia -->
+                    <div class="rounded-xl bg-[#F8FAFC] border border-slate-200/70 px-3 py-2 text-xs text-slate-700 truncate">
+                      <span class="font-semibold text-slate-500">Spec:</span> ${escapeHtml(item.specs)}
+                    </div>
+                  </div>
+
+                  <!-- Prezzo + Azioni -->
+                  <div class="pt-3 border-t border-slate-100 space-y-3">
+                    <div class="flex items-baseline justify-between gap-2">
+                      <div class="flex items-baseline gap-2">
+                        <span class="text-xl font-extrabold text-[#0F172A]">${escapeHtml(formatEuro(item.price))}</span>
+                        ${item.retailPrice && Number(item.retailPrice) > Number(item.price) ? `<span class="text-xs text-slate-400 line-through">${escapeHtml(formatEuro(item.retailPrice))}</span>` : ""}
+                      </div>
+                      <span class="inline-flex items-center gap-1 text-[11px] font-bold text-[#059669]">
+                        ✓ Originale
+                      </span>
+                    </div>
+
+                    <div class="flex items-center justify-between text-xs text-slate-500">
+                      <span class="truncate">📍 ${escapeHtml(item.city)}</span>
+                      <span class="truncate max-w-[140px]">${escapeHtml(item.grade || "")}</span>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2 pt-0.5">
+                      <button
+                        type="button"
+                        data-open-detail="${escapeHtml(item.id)}"
+                        class="px-3 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-800 text-xs font-bold transition cursor-pointer"
+                      >
+                        Scheda dettagli
+                      </button>
+                      <button
+                        type="button"
+                        data-open-request="${escapeHtml(item.id)}"
+                        class="px-3 py-2.5 rounded-xl bg-[#0F172A] hover:bg-[#1E293B] text-white text-xs font-bold transition cursor-pointer"
+                      >
+                        Richiedi / Offerta
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+      }
+
+      /* -------------------------------------------------------------------
+       * 8. PREFERITI
+       * ------------------------------------------------------------------- */
+      function toggleFavorite(itemId) {
+        const idx = state.favorites.indexOf(itemId);
+        if (idx >= 0) {
+          state.favorites.splice(idx, 1);
+          showToast("Articolo rimosso dai preferiti.", "warning");
+        } else {
+          state.favorites.push(itemId);
+          showToast("Articolo salvato nei preferiti.", "success");
+        }
+        saveFavoritesToStorage();
+        renderCatalog();
+        if (state.activeDetailId === itemId) {
+          updateDetailFavoriteButton(itemId);
+        }
+      }
+
+      function updateDetailFavoriteButton(itemId) {
+        const isFav = state.favorites.includes(itemId);
+        els.detailFavHeart.textContent = isFav ? "♥" : "♡";
+        els.btnDetailFav.className = isFav
+          ? "px-3 py-1.5 rounded-xl border border-rose-200 bg-rose-50 text-xs font-bold text-rose-700 inline-flex items-center gap-1.5 transition cursor-pointer"
+          : "px-3 py-1.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 inline-flex items-center gap-1.5 transition cursor-pointer";
+      }
+
+      /* -------------------------------------------------------------------
+       * 9. SCHEDA DETTAGLIO ARTICOLO COMPLETA + MODULO RICHIESTA/PROPOSTA
+       * ------------------------------------------------------------------- */
+      function openDetailModal(itemId, focusForm = false) {
+        const item = state.items.find((i) => i.id === itemId);
+        if (!item) return;
+
+        state.activeDetailId = item.id;
+        els.detailCodeBadge.textContent = item.code;
+        els.detailBreadcrumb.textContent = `${item.category} • Pubblicato il ${formatShortDate(item.createdAt)}`;
+        updateDetailFavoriteButton(item.id);
+
+        const fallbackImg = buildStudioArtwork(item.category, item.brand, item.title, "100% ORIGINALE");
+        const discount = calcDiscountPercent(item.price, item.retailPrice);
+
+        els.detailBody.innerHTML = `
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Immagine Grande -->
+            <div class="lg:col-span-6 space-y-3">
+              <div class="rounded-2xl overflow-hidden bg-slate-100 border border-slate-200 aspect-[4/3]">
+                <img
+                  src="${escapeHtml(item.image || fallbackImg)}"
+                  alt="${escapeHtml(item.title)}"
+                  onerror="this.onerror=null;this.src='${escapeHtml(fallbackImg)}';"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+
+              <!-- Box Garanzia Autenticità -->
+              <div class="rounded-2xl bg-emerald-50/80 border border-emerald-200 p-3.5 flex items-start gap-2.5 text-xs text-emerald-950">
+                <span class="font-extrabold text-[#059669] text-sm">✓</span>
+                <div>
+                  <p class="font-bold">Originalità dichiarata e verificabile</p>
+                  <p class="text-emerald-800 mt-0.5 leading-relaxed">
+                    Questo articolo rispetta lo standard RL: cartellino/etichette autentiche e nessun elemento contraffatto.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Specifiche Tecniche & Prezzo -->
+            <div class="lg:col-span-6 space-y-4">
+              <div class="flex flex-wrap items-center gap-2">
+                ${renderConditionBadgeHtml(item.condition)}
+                <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-800 border border-slate-200">
+                  ${escapeHtml(item.grade || item.condition)}
+                </span>
+              </div>
+
+              <div>
+                <p class="text-xs font-extrabold uppercase tracking-wider text-[#2563EB]">${escapeHtml(item.brand)}</p>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-[#0F172A] mt-0.5 leading-snug">
+                  ${escapeHtml(item.title)}
+                </h2>
+              </div>
+
+              <div class="flex items-baseline gap-3">
+                <span class="text-3xl font-extrabold text-[#0F172A]">${escapeHtml(formatEuro(item.price))}</span>
+                ${item.retailPrice && Number(item.retailPrice) > Number(item.price) ? `<span class="text-sm text-slate-400 line-through">${escapeHtml(formatEuro(item.retailPrice))}</span>` : ""}
+                ${discount > 0 ? `<span class="px-2 py-0.5 rounded-lg bg-emerald-100 text-[#059669] text-xs font-bold">Risparmi ${discount}%</span>` : ""}
+              </div>
+
+              <!-- Tabella Dettagli Specifici -->
+              <div class="rounded-2xl border border-slate-200 divide-y divide-slate-100 text-xs overflow-hidden">
+                <div class="px-3.5 py-2.5 bg-[#F8FAFC] flex justify-between gap-3">
+                  <span class="font-semibold text-slate-500">Taglia / Misure / Spec.</span>
+                  <span class="font-bold text-slate-900 text-right">${escapeHtml(item.specs)}</span>
+                </div>
+                <div class="px-3.5 py-2.5 flex justify-between gap-3">
+                  <span class="font-semibold text-slate-500">Anno / Stagione</span>
+                  <span class="font-semibold text-slate-800 text-right">${escapeHtml(item.season || "Non specificato")}</span>
+                </div>
+                <div class="px-3.5 py-2.5 bg-[#F8FAFC] flex justify-between gap-3">
+                  <span class="font-semibold text-slate-500">Consegna &amp; Tempi</span>
+                  <span class="font-semibold text-slate-800 text-right">${escapeHtml(item.delivery)} (24/48h)</span>
+                </div>
+                <div class="px-3.5 py-2.5 flex justify-between gap-3">
+                  <span class="font-semibold text-slate-500">Zona / Gestore</span>
+                  <span class="font-semibold text-slate-800 text-right">${escapeHtml(item.city)} • ${escapeHtml(item.sellerName || "Vetrina RL")}</span>
+                </div>
+              </div>
+
+              <div class="space-y-2 text-xs sm:text-sm">
+                <div>
+                  <p class="font-bold text-[#0F172A]">Descrizione articolo</p>
+                  <p class="text-slate-600 mt-0.5 leading-relaxed whitespace-pre-line">${escapeHtml(item.description)}</p>
+                </div>
+                <div class="rounded-xl bg-amber-50/70 border border-amber-200/80 p-3">
+                  <p class="text-xs font-bold text-amber-950">Note su cartellino, scatola o eventuali difetti:</p>
+                  <p class="text-xs text-amber-900 mt-0.5 leading-relaxed">${escapeHtml(item.defectsNotes || "Nessun difetto segnalato.")}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Modulo Contatto / Richiesta Acquisto / Proposta Prezzo -->
+          <div class="rounded-3xl border border-slate-200 bg-[#F8FAFC] p-5 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-base font-extrabold text-[#0F172A]">Invia richiesta o proposta per ${escapeHtml(item.code)}</h3>
+                <p class="text-xs text-slate-500">Scegli il tipo di richiesta e lascia un recapito per ricevere risposta diretta.</p>
+              </div>
+              <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-blue-100 text-[#2563EB]">Risposta rapida</span>
+            </div>
+
+            <form id="detailRequestForm" class="space-y-3.5" novalidate>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label for="reqBuyerName" class="block text-xs font-bold text-slate-700 mb-1">Il tuo nome *</label>
+                  <input type="text" id="reqBuyerName" required placeholder="Es. Luca" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#2563EB]" />
+                </div>
+                <div>
+                  <label for="reqBuyerContact" class="block text-xs font-bold text-slate-700 mb-1">Email / WhatsApp / Telegram *</label>
+                  <input type="text" id="reqBuyerContact" required placeholder="Es. luca@email.it o @username" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#2563EB]" />
+                </div>
+                <div>
+                  <label for="reqType" class="block text-xs font-bold text-slate-700 mb-1">Tipo richiesta *</label>
+                  <select id="reqType" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#2563EB]">
+                    <option value="Acquisto diretto al prezzo indicato">Acquisto diretto (${escapeHtml(formatEuro(item.price))})</option>
+                    <option value="Offerta / Proposta di prezzo">Offerta / Proposta di prezzo</option>
+                    <option value="Richiesta foto dettagliate / misure">Richiesta foto dettagliate / misure</option>
+                  </select>
+                </div>
+              </div>
+
+              <div id="offerAmountWrap" class="hidden">
+                <label for="reqOfferPrice" class="block text-xs font-bold text-slate-700 mb-1">La tua proposta in Euro (€)</label>
+                <input type="number" id="reqOfferPrice" min="1" step="0.5" placeholder="Es. ${Math.max(5, Math.round(Number(item.price) * 0.88))}" class="w-full sm:w-56 rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#2563EB]" />
+              </div>
+
+              <div>
+                <label for="reqMessage" class="block text-xs font-bold text-slate-700 mb-1">Messaggio *</label>
+                <textarea id="reqMessage" rows="2" required class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#2563EB]">Ciao, sono interessato all'articolo ${escapeHtml(item.code)} (${escapeHtml(item.title)}). Vorrei procedere o avere conferma su consegna/disponibilità.</textarea>
+              </div>
+
+              <p id="reqFormError" class="hidden text-xs font-semibold text-rose-600"></p>
+
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                <span class="text-[11px] text-slate-500">La richiesta viene salvata nello storico della tua Area Gestione RL.</span>
+                <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white text-xs sm:text-sm font-bold shadow-xs transition cursor-pointer">
+                  Invia richiesta ufficiale
+                </button>
+              </div>
+            </form>
+
+            <div id="reqSuccessBox" class="hidden rounded-2xl bg-emerald-50 border border-emerald-200 p-4 text-xs sm:text-sm text-emerald-950 space-y-1"></div>
+          </div>
+        `;
+
+        els.detailModal.classList.remove("hidden");
+
+        const reqTypeSel = document.getElementById("reqType");
+        const offerWrap = document.getElementById("offerAmountWrap");
+        reqTypeSel.addEventListener("change", () => {
+          offerWrap.classList.toggle("hidden", reqTypeSel.value !== "Offerta / Proposta di prezzo");
+        });
+
+        const reqForm = document.getElementById("detailRequestForm");
+        reqForm.addEventListener("submit", (ev) => {
+          ev.preventDefault();
+          const buyerName = document.getElementById("reqBuyerName").value.trim();
+          const buyerContact = document.getElementById("reqBuyerContact").value.trim();
+          const reqType = reqTypeSel.value;
+          const offerPrice = document.getElementById("reqOfferPrice").value.trim();
+          const message = document.getElementById("reqMessage").value.trim();
+          const errEl = document.getElementById("reqFormError");
+          const okBox = document.getElementById("reqSuccessBox");
+
+          if (!buyerName || !buyerContact || !message) {
+            errEl.textContent = "Compila nome, recapito e messaggio prima di inviare.";
+            errEl.classList.remove("hidden");
+            return;
+          }
+
+          errEl.classList.add("hidden");
+
+          const newReq = {
+            id: "req-" + Date.now(),
+            itemId: item.id,
+            itemCode: item.code,
+            itemTitle: item.title,
+            itemPrice: item.price,
+            buyerName,
+            buyerContact,
+            reqType,
+            offerPrice: reqType === "Offerta / Proposta di prezzo" && offerPrice ? Number(offerPrice) : null,
+            message,
+            status: "In attesa di riscontro",
+            createdAt: new Date().toISOString()
+          };
+
+          state.requests.unshift(newReq);
+          saveRequestsToStorage();
+          updateCountersAndBadges();
+
+          reqForm.classList.add("hidden");
+          okBox.classList.remove("hidden");
+          okBox.innerHTML = `
+            <p class="font-extrabold">✓ Richiesta registrata con successo per ${escapeHtml(item.code)}</p>
+            <p class="text-emerald-800">
+              Tipo: <strong>${escapeHtml(reqType)}</strong>${newReq.offerPrice ? ` (${escapeHtml(formatEuro(newReq.offerPrice))})` : ""} • Contatto: <strong>${escapeHtml(buyerContact)}</strong>.
+            </p>
+          `;
+          showToast(`Richiesta inviata per ${item.code}.`, "success");
+        });
+
+        if (focusForm) {
+          setTimeout(() => {
+            const input = document.getElementById("reqBuyerName");
+            if (input) input.focus();
+          }, 90);
+        }
+      }
+
+      function closeDetailModal() {
+        els.detailModal.classList.add("hidden");
+        state.activeDetailId = null;
+      }
+
+      /* -------------------------------------------------------------------
+       * 10. PUBBLICAZIONE NUOVO ARTICOLO
+       * ------------------------------------------------------------------- */
+      function openPublishModal() {
+        els.publishModal.classList.remove("hidden");
+        setTimeout(() => els.pubTitle.focus(), 80);
+      }
+
+      function closePublishModal() {
+        els.publishModal.classList.add("hidden");
+        els.publishFormError.classList.add("hidden");
+      }
+
+      function generateNextCode() {
+        let maxNum = 106;
+        state.items.forEach((it) => {
+          const m = String(it.code || "").match(/(\d+)/);
+          if (m) {
+            const n = parseInt(m[1], 10);
+            if (!Number.isNaN(n) && n > maxNum) maxNum = n;
+          }
+        });
+        return `#RL-${maxNum + 1}`;
+      }
+
+      els.pubPhotoFile.addEventListener("change", async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) {
+          state.uploadedPhotoDataUrl = "";
+          els.pubPreviewWrap.classList.add("hidden");
+          return;
+        }
+        if (!file.type.startsWith("image/")) {
+          showToast("Seleziona un file immagine valido.", "error");
+          els.pubPhotoFile.value = "";
+          return;
+        }
+        try {
+          const resized = await resizeImageFileToDataUrl(file, 960, 0.82);
+          state.uploadedPhotoDataUrl = resized;
+          els.pubPreviewImg.src = resized;
+          els.pubPreviewText.textContent = `Foto ottimizzata: ${file.name}`;
+          els.pubPreviewWrap.classList.remove("hidden");
+        } catch (_) {
+          showToast("Errore durante l'elaborazione della foto.", "error");
+        }
+      });
+
+      els.btnRemovePubPhoto.addEventListener("click", () => {
+        state.uploadedPhotoDataUrl = "";
+        els.pubPhotoFile.value = "";
+        els.pubPreviewWrap.classList.add("hidden");
+      });
+
+      els.publishForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        els.publishFormError.classList.add("hidden");
+
+        const title = els.pubTitle.value.trim();
+        const brand = els.pubBrand.value.trim();
+        const category = els.pubCategory.value;
+        const condition = els.pubCondition.value;
+        const grade = els.pubGrade.value;
+        const price = Number(els.pubPrice.value);
+        const retailPrice = els.pubRetailPrice.value ? Number(els.pubRetailPrice.value) : null;
+        const specs = els.pubSpecs.value.trim();
+        const city = els.pubCity.value.trim();
+        const delivery = els.pubDelivery.value;
+        const season = els.pubSeason.value.trim();
+        const description = els.pubDescription.value.trim();
+        const defectsNotes = els.pubDefectsNotes.value.trim();
+        const authentic = els.pubAuthenticCheck.checked;
+
+        if (!title || !brand || !specs || !city || !description || !defectsNotes || Number.isNaN(price) || price <= 0) {
+          els.publishFormError.textContent = "Compila tutti i campi obbligatori contrassegnati con * e verifica il prezzo.";
+          els.publishFormError.classList.remove("hidden");
+          return;
+        }
+
+        if (!authentic) {
+          els.publishFormError.textContent = "Devi confermare obbligatoriamente che l'articolo è 100% originale e autentico.";
+          els.publishFormError.classList.remove("hidden");
+          return;
+        }
+
+        const badgeLabel = condition === "Nuovo con cartellino" ? "NUOVO CON CARTELLINO" : "USATO SELEZIONATO";
+        const image = state.uploadedPhotoDataUrl || buildStudioArtwork(category, brand, title, badgeLabel);
+        const code = generateNextCode();
+
+        const newItem = {
+          id: "rl-" + Date.now(),
+          code,
+          title,
+          brand,
+          category,
+          condition,
+          grade,
+          price,
+          retailPrice,
+          specs,
+          city,
+          delivery,
+          season,
+          description,
+          defectsNotes,
+          sellerName: `Gestione RL • ${city}`,
+          authentic: true,
+          isCustom: true,
+          image,
+          createdAt: new Date().toISOString()
+        };
+
+        state.items.unshift(newItem);
+        saveItemsToStorage();
+
+        els.publishForm.reset();
+        state.uploadedPhotoDataUrl = "";
+        els.pubPreviewWrap.classList.add("hidden");
+        closePublishModal();
+        renderCatalog();
+        showToast(`Articolo ${code} pubblicato nella vetrina RL!`, "success");
+      });
+
+      /* -------------------------------------------------------------------
+       * 11. AREA GESTIONE (PREFERITI, RICHIESTE, BACKUP JSON)
+       * ------------------------------------------------------------------- */
+      function openManageModal(tabName = "favorites") {
+        state.activeManageTab = tabName;
+        els.manageModal.classList.remove("hidden");
+        renderManageModalContent();
+      }
+
+      function closeManageModal() {
+        els.manageModal.classList.add("hidden");
+      }
+
+      function renderManageModalContent() {
+        document.querySelectorAll(".manage-tab-btn").forEach((btn) => {
+          const isActive = btn.dataset.manageTab === state.activeManageTab;
+          btn.className = isActive
+            ? "manage-tab-btn px-4 py-2.5 text-xs sm:text-sm font-bold border-b-2 border-[#0F172A] text-[#0F172A] cursor-pointer"
+            : "manage-tab-btn px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 cursor-pointer";
+        });
+
+        updateCountersAndBadges();
+
+        if (state.activeManageTab === "favorites") {
+          const favItems = state.items.filter((i) => state.favorites.includes(i.id));
+          if (favItems.length === 0) {
+            els.manageModalBody.innerHTML = `
+              <div class="text-center py-8 space-y-2">
+                <p class="text-sm font-bold text-slate-800">Nessun articolo nei preferiti</p>
+                <p class="text-xs text-slate-500">Clicca sull'icona cuore ♡ sulle card del catalogo per salvare gli articoli che ti interessano.</p>
+              </div>
+            `;
+            return;
+          }
+
+          els.manageModalBody.innerHTML = `
+            <div class="space-y-3">
+              ${favItems
+                .map(
+                  (item) => `
+                <div class="rounded-2xl border border-slate-200 p-3.5 flex items-center justify-between gap-3 bg-[#F8FAFC]">
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-2 text-xs">
+                      <span class="font-extrabold text-[#0F172A]">${escapeHtml(item.code)}</span>
+                      <span class="text-slate-400">•</span>
+                      <span class="font-bold text-[#2563EB]">${escapeHtml(item.brand)}</span>
+                    </div>
+                    <p class="text-sm font-bold text-slate-900 truncate mt-0.5">${escapeHtml(item.title)}</p>
+                    <p class="text-xs font-extrabold text-[#059669] mt-0.5">${escapeHtml(formatEuro(item.price))} • ${escapeHtml(item.condition)}</p>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <button type="button" data-manage-open="${escapeHtml(item.id)}" class="px-3 py-1.5 rounded-xl bg-[#0F172A] text-white text-xs font-bold cursor-pointer">
+                      Apri
+                    </button>
+                    <button type="button" data-manage-unfav="${escapeHtml(item.id)}" class="px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white text-xs font-semibold text-rose-600 cursor-pointer">
+                      Rimuovi
+                    </button>
+                  </div>
+                </div>
+              `
+                )
+                .join("")}
+            </div>
+          `;
+        } else if (state.activeManageTab === "requests") {
+          if (state.requests.length === 0) {
+            els.manageModalBody.innerHTML = `
+              <div class="text-center py-8 space-y-2">
+                <p class="text-sm font-bold text-slate-800">Nessuna richiesta o proposta inviata</p>
+                <p class="text-xs text-slate-500">Quando invii una richiesta d'acquisto o un'offerta dalla scheda prodotto, apparirà qui.</p>
+              </div>
+            `;
+            return;
+          }
+
+          els.manageModalBody.innerHTML = `
+            <div class="space-y-3">
+              ${state.requests
+                .map(
+                  (req) => `
+                <div class="rounded-2xl border border-slate-200 p-4 bg-[#F8FAFC] space-y-2">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                      <span class="px-2 py-0.5 rounded-md bg-[#0F172A] text-white text-[11px] font-extrabold">${escapeHtml(req.itemCode)}</span>
+                      <span class="text-xs font-bold text-slate-800">${escapeHtml(req.itemTitle)}</span>
+                    </div>
+                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-100 text-[#2563EB]">
+                      ${escapeHtml(req.status)}
+                    </span>
+                  </div>
+                  <p class="text-xs text-slate-700">
+                    <strong>Tipo:</strong> ${escapeHtml(req.reqType)}${req.offerPrice ? ` — Proposta: <strong>${escapeHtml(formatEuro(req.offerPrice))}</strong>` : ""}
+                  </p>
+                  <p class="text-xs text-slate-600 bg-white rounded-xl p-2.5 border border-slate-200/80">"${escapeHtml(req.message)}"</p>
+                  <div class="flex items-center justify-between text-[11px] text-slate-500 pt-1">
+                    <span>Contatto: ${escapeHtml(req.buyerName)} (${escapeHtml(req.buyerContact)}) • ${escapeHtml(formatShortDate(req.createdAt))}</span>
+                    <button type="button" data-delete-req="${escapeHtml(req.id)}" class="text-rose-600 font-semibold hover:underline cursor-pointer">
+                      Elimina
+                    </button>
+                  </div>
+                </div>
+              `
+                )
+                .join("")}
+            </div>
+          `;
+        } else {
+          // Tab: I miei annunci & Backup JSON
+          els.manageModalBody.innerHTML = `
+            <div class="space-y-5">
+              <!-- Esporta / Importa / Reset -->
+              <div class="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-4 space-y-3">
+                <div>
+                  <h3 class="text-sm font-bold text-[#0F172A]">Backup e Ripristino Catalogo (JSON)</h3>
+                  <p class="text-xs text-slate-500 mt-0.5">Esporta tutti gli articoli della vetrina RL in un file JSON sul tuo computer o importa un backup precedente.</p>
+                </div>
+                <div class="flex flex-wrap gap-2.5">
+                  <button type="button" id="btnExportJson" class="px-3.5 py-2 rounded-xl bg-[#0F172A] hover:bg-[#1E293B] text-white text-xs font-bold cursor-pointer">
+                    ↓ Esporta catalogo JSON
+                  </button>
+                  <button type="button" id="btnTriggerImportJson" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-800 text-xs font-bold cursor-pointer">
+                    ↑ Importa backup JSON
+                  </button>
+                  <button type="button" id="btnResetAllDemo" class="px-3.5 py-2 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs font-bold cursor-pointer">
+                    Ripristina articoli demo iniziali
+                  </button>
+                </div>
+              </div>
+
+              <!-- Elenco Articoli Pubblicati -->
+              <div class="space-y-2.5">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Articoli in vetrina (${state.items.length})</h3>
+                ${state.items
+                  .map(
+                    (it) => `
+                  <div class="rounded-2xl border border-slate-200 p-3 flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                      <p class="text-xs font-extrabold text-[#0F172A]">${escapeHtml(it.code)} • ${escapeHtml(it.brand)} — ${escapeHtml(formatEuro(it.price))}</p>
+                      <p class="text-xs text-slate-600 truncate">${escapeHtml(it.title)}</p>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                      <button type="button" data-manage-open="${escapeHtml(it.id)}" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-800 cursor-pointer">
+                        Vedi
+                      </button>
+                      <button type="button" data-delete-item="${escapeHtml(it.id)}" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-xs font-semibold text-rose-700 cursor-pointer">
+                        Elimina
+                      </button>
+                    </div>
+                  </div>
+                `
+                  )
+                  .join("")}
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      /* -------------------------------------------------------------------
+       * 12. EVENT LISTENERS GLOBALI
+       * ------------------------------------------------------------------- */
+      // Ricerca e filtri
+      els.searchInput.addEventListener("input", () => {
+        state.searchQuery = els.searchInput.value;
+        renderCatalog();
+      });
+
+      els.btnClearSearch.addEventListener("click", () => {
+        state.searchQuery = "";
+        els.searchInput.value = "";
+        renderCatalog();
+      });
+
+      els.conditionFilterGroup.addEventListener("click", (e) => {
+        const btn = e.target.closest(".cond-pill");
+        if (!btn) return;
+        state.conditionFilter = btn.dataset.condition;
+        renderCatalog();
+      });
+
+      els.categorySelect.addEventListener("change", () => {
+        state.categoryFilter = els.categorySelect.value;
+        renderCatalog();
+      });
+
+      els.deliverySelect.addEventListener("change", () => {
+        state.deliveryFilter = els.deliverySelect.value;
+        renderCatalog();
+      });
+
+      els.sortSelect.addEventListener("change", () => {
+        state.sortBy = els.sortSelect.value;
+        renderCatalog();
+      });
+
+      els.btnToggleOnlyFav.addEventListener("click", () => {
+        state.onlyFavorites = !state.onlyFavorites;
+        renderCatalog();
+      });
+
+      function resetAllFilters() {
+        state.searchQuery = "";
+        state.conditionFilter = "Tutti";
+        state.categoryFilter = "Tutte";
+        state.deliveryFilter = "Tutti";
+        state.sortBy = "newest";
+        state.onlyFavorites = false;
+
+        els.searchInput.value = "";
+        els.categorySelect.value = "Tutte";
+        els.deliverySelect.value = "Tutti";
+        els.sortSelect.value = "newest";
+        renderCatalog();
+      }
+
+      els.btnResetFilters.addEventListener("click", resetAllFilters);
+      els.btnEmptyResetAll.addEventListener("click", resetAllFilters);
+      els.btnEmptyPublish.addEventListener("click", openPublishModal);
+
+      // Click sulle card del catalogo
+      els.catalogGrid.addEventListener("click", (e) => {
+        const favBtn = e.target.closest("[data-toggle-fav]");
+        if (favBtn) {
+          e.stopPropagation();
+          toggleFavorite(favBtn.dataset.toggleFav);
+          return;
+        }
+
+        const reqBtn = e.target.closest("[data-open-request]");
+        if (reqBtn) {
+          openDetailModal(reqBtn.dataset.openRequest, true);
+          return;
+        }
+
+        const detailEl = e.target.closest("[data-open-detail]");
+        if (detailEl) {
+          openDetailModal(detailEl.dataset.openDetail, false);
+        }
+      });
+
+      // Azioni Modale Dettaglio
+      els.btnDetailFav.addEventListener("click", () => {
+        if (state.activeDetailId) toggleFavorite(state.activeDetailId);
+      });
+      els.btnCloseDetail.addEventListener("click", closeDetailModal);
+      els.detailModal.addEventListener("click", (e) => {
+        if (e.target === els.detailModal) closeDetailModal();
+      });
+
+      // Azioni Modale Pubblica
+      els.btnHeaderPublish.addEventListener("click", openPublishModal);
+      els.btnClosePublish.addEventListener("click", closePublishModal);
+      els.btnCancelPublish.addEventListener("click", closePublishModal);
+      els.publishModal.addEventListener("click", (e) => {
+        if (e.target === els.publishModal) closePublishModal();
+      });
+
+      // Azioni Navigazione Desktop & Mobile
+      document.querySelectorAll("[data-nav]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = btn.dataset.nav;
+          if (target === "explore") {
+            state.onlyFavorites = false;
+            renderCatalog();
+            document.getElementById("catalogoSection").scrollIntoView({ behavior: "smooth" });
+          } else if (target === "favorites") {
+            openManageModal("favorites");
+          } else if (target === "requests") {
+            openManageModal("requests");
+          }
+        });
+      });
+
+      document.querySelectorAll("[data-mobile-nav]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = btn.dataset.mobileNav;
+          if (target === "explore") {
+            state.onlyFavorites = false;
+            renderCatalog();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          } else if (target === "publish") {
+            openPublishModal();
+          } else if (target === "favorites") {
+            openManageModal("favorites");
+          } else if (target === "requests") {
+            openManageModal("requests");
+          }
+        });
+      });
+
+      els.btnFooterManage.addEventListener("click", () => openManageModal("items"));
+      els.btnCloseManage.addEventListener("click", closeManageModal);
+      els.manageModal.addEventListener("click", (e) => {
+        if (e.target === els.manageModal) closeManageModal();
+      });
+
+      document.querySelectorAll(".manage-tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.activeManageTab = btn.dataset.manageTab;
+          renderManageModalContent();
+        });
+      });
+
+      // Delega click interni Area Gestione
+      els.manageModalBody.addEventListener("click", (e) => {
+        const openBtn = e.target.closest("[data-manage-open]");
+        if (openBtn) {
+          closeManageModal();
+          openDetailModal(openBtn.dataset.manageOpen, false);
+          return;
+        }
+
+        const unfavBtn = e.target.closest("[data-manage-unfav]");
+        if (unfavBtn) {
+          toggleFavorite(unfavBtn.dataset.manageUnfav);
+          renderManageModalContent();
+          return;
+        }
+
+        const delReqBtn = e.target.closest("[data-delete-req]");
+        if (delReqBtn) {
+          const reqId = delReqBtn.dataset.deleteReq;
+          state.requests = state.requests.filter((r) => r.id !== reqId);
+          saveRequestsToStorage();
+          updateCountersAndBadges();
+          renderManageModalContent();
+          showToast("Richiesta eliminata dallo storico.", "warning");
+          return;
+        }
+
+        const delItemBtn = e.target.closest("[data-delete-item]");
+        if (delItemBtn) {
+          const id = delItemBtn.dataset.deleteItem;
+          state.items = state.items.filter((it) => it.id !== id);
+          state.favorites = state.favorites.filter((fid) => fid !== id);
+          saveItemsToStorage();
+          saveFavoritesToStorage();
+          renderCatalog();
+          renderManageModalContent();
+          showToast("Articolo rimosso dalla vetrina.", "warning");
+          return;
+        }
+
+        if (e.target.closest("#btnExportJson")) {
+          const payload = {
+            app: "RL Official",
+            exportedAt: new Date().toISOString(),
+            items: state.items
+          };
+          const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = `RL-catalogo-backup-${new Date().toISOString().slice(0, 10)}.json`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+          showToast("Backup JSON scaricato.", "success");
+          return;
+        }
+
+        if (e.target.closest("#btnTriggerImportJson")) {
+          els.importJsonInput.click();
+          return;
+        }
+
+        if (e.target.closest("#btnResetAllDemo")) {
+          state.items = getInitialDemoItems();
+          saveItemsToStorage();
+          renderCatalog();
+          renderManageModalContent();
+          showToast("Articoli demo RL ripristinati.", "success");
+        }
+      });
+
+      els.importJsonInput.addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          try {
+            const parsed = JSON.parse(ev.target.result);
+            const incoming = Array.isArray(parsed) ? parsed : parsed.items;
+            if (!Array.isArray(incoming) || incoming.length === 0) {
+              showToast("Il file JSON non contiene articoli validi.", "error");
+              return;
+            }
+            const validItems = incoming.filter((it) => it && it.title && it.authentic !== false);
+            state.items = validItems;
+            saveItemsToStorage();
+            renderCatalog();
+            renderManageModalContent();
+            showToast(`Importati ${validItems.length} articoli nel catalogo RL.`, "success");
+          } catch (_) {
+            showToast("File JSON non leggibile.", "error");
+          } finally {
+            els.importJsonInput.value = "";
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      // Accordion FAQ
+      document.querySelectorAll(".faq-trigger").forEach((trigger) => {
+        trigger.addEventListener("click", () => {
+          const item = trigger.closest(".faq-item");
+          const content = item.querySelector(".faq-content");
+          const icon = item.querySelector(".faq-icon");
+          const isOpen = !content.classList.contains("hidden");
+
+          content.classList.toggle("hidden", isOpen);
+          icon.textContent = isOpen ? "+" : "−";
+        });
+      });
+
+      // Guida Installazione PWA & Prompt Nativo
+      function openInstallModal() {
+        els.installModal.classList.remove("hidden");
+      }
+      function closeInstallModal() {
+        els.installModal.classList.add("hidden");
+      }
+
+      els.btnOpenInstallModal.addEventListener("click", openInstallModal);
+      els.btnHeroInstall.addEventListener("click", openInstallModal);
+      els.btnFooterInstall.addEventListener("click", openInstallModal);
+      els.btnCloseInstall.addEventListener("click", closeInstallModal);
+      els.installModal.addEventListener("click", (e) => {
+        if (e.target === els.installModal) closeInstallModal();
+      });
+
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        state.deferredInstallPrompt = e;
+        els.nativeInstallBanner.classList.remove("hidden");
+      });
+
+      els.btnTriggerNativeInstall.addEventListener("click", async () => {
+        if (!state.deferredInstallPrompt) return;
+        state.deferredInstallPrompt.prompt();
+        const choice = await state.deferredInstallPrompt.userChoice;
+        if (choice && choice.outcome === "accepted") {
+          showToast("Installazione di RL avviata!", "success");
+        }
+        state.deferredInstallPrompt = null;
+        els.nativeInstallBanner.classList.add("hidden");
+        closeInstallModal();
+      });
+
+      // Chiusura modali con tasto ESC
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          closeDetailModal();
+          closePublishModal();
+          closeManageModal();
+          closeInstallModal();
+        }
+      });
+
+      /* -------------------------------------------------------------------
+       * 13. INIZIALIZZAZIONE
+       * ------------------------------------------------------------------- */
+      initPWA();
+      loadStateFromStorage();
+      renderCatalog();
+    })();
+  </script>
+</body>
+</html>
